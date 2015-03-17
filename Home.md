@@ -8,6 +8,9 @@ For installation of the basal softwares to prepare your (copy of) STRTprep, chec
 
 * **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew), and install Java.
 
+> You can use either openjdk or Oracle Java.
+
+
 Then clone STRTprep to your disk with a name as you like.
 
 ```
@@ -21,6 +24,6 @@ There is an installation script for additional softwares. The script installs Ho
 bin/install.sh
 ```
 
-> You can use either openjdk or Oracle Java.
+When you failed the installation, once remove the installation folder by `rm -rf .homebrew`, then retry again.
 
-> You can install mariadb (MySQL) not by Homebrew/Linuxbrew.
+> You can install mariadb (MySQL) by yourself, when it is difficult to install via the installation script.
