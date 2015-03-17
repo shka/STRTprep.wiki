@@ -1,5 +1,22 @@
-# Contents
+# Installation
 
-* Installation
+> This instruction is for the versions later than 1.0.0.
 
+For installation of the basal softwares to prepare your (copy of) STRTprep, check the following requirements; but you do not need to install Homebrew or Linuxbrew themselves into your system.
 
+* **OSX** - Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode.
+
+* **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew).
+
+Then clone STRTprep to your disk with a name as you like.
+
+```
+git clone https://github.com/shka/STRTprep.git STRTprep.test
+cd STRTprep.test
+```
+
+There is an installation script for additional softwares. The script installs Homebrew or Linuxbrew, and more softwares to run analysis within your STRTprep.
+
+```
+bin/install.sh
+```
