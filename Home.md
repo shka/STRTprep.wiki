@@ -11,7 +11,7 @@ For installation of the basal softwares to prepare your (copy of) STRTprep, chec
 > You can use either openjdk or Oracle Java.
 
 
-Then clone STRTprep to your disk with a name as you like.
+Then clone STRTprep to your disk with a name as you like - `STRTprep.test` for example.
 
 ```
 git clone https://github.com/shka/STRTprep.git STRTprep.test
