@@ -4,9 +4,9 @@
 
 For installation of the basal softwares to prepare your (copy of) STRTprep, check the following requirements; but you do not need to install Homebrew or Linuxbrew themselves into your system.
 
-* **OSX** - Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode.
+* **OSX** - Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode and Java.
 
-* **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew).
+* **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew), and install Java.
 
 Then clone STRTprep to your disk with a name as you like.
 
@@ -20,3 +20,7 @@ There is an installation script for additional softwares. The script installs Ho
 ```
 bin/install.sh
 ```
+
+> You can use either openjdk or Oracle Java.
+
+> You can install mariadb (MySQL) not by Homebrew/Linuxbrew.
