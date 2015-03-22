@@ -8,6 +8,12 @@ For installation of the basal softwares to prepare your (copy of) STRTprep, chec
 
 * **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew), and install Java.
 
+Moreover, you might need more packages as follows.
+
+- java
+- mysql-devel
+- imake
+
 > You can use either openjdk or Oracle Java.
 
 
