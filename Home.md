@@ -12,7 +12,8 @@ Moreover, you might need more packages as follows.
 
 - java
 - mysql-devel
-- imake
+- imake (for openssl on CentOS6)
+- python-setuptools (for cmake on CentOS6)
 
 > You can use either openjdk or Oracle Java.
 
