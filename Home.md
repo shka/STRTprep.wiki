@@ -1,6 +1,6 @@
 # Installation
 
-> This instruction is for the versions later than 1.0.0.
+> This instruction is for the version 2.0.0 or later.
 
 For installation of the basal softwares to prepare your (copy of) STRTprep, check the following requirements; but you do not need to install Homebrew or Linuxbrew themselves into your system.
 
