@@ -11,9 +11,9 @@ For installation of the basal softwares to prepare your (copy of) STRTprep, chec
 Moreover, you might need more packages as follows.
 
 - java
-- mysql-devel
-- imake (for openssl on CentOS6)
-- python-setuptools (for cmake on CentOS6)
+- mysql-devel (for kent-tools on CentOS)
+- imake (for openssl on CentOS)
+- python-setuptools (for cmake on CentOS)
 
 > You can use either openjdk or Oracle Java.
 
