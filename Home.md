@@ -1,4 +1,4 @@
-# Installation
+# Installation of prerequisite softwares
 
 > This instruction is for the version 2.0.0 or later.
 
@@ -15,6 +15,8 @@ Moreover, you might need more packages as follows.
 - mysql-devel (for kent-tools on CentOS)
 - imake (for openssl on CentOS)
 - python-setuptools (for cmake on CentOS)
+
+# Preparation of STRTprep for your project
 
 Then clone STRTprep to your disk with a name as you like - `STRTprep.test` for example.
 
