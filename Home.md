@@ -6,6 +6,8 @@ For installation of the basal softwares to prepare your (copy of) STRTprep, chec
 
 * **OSX** - Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode.
 
+> `xcode-select --install` on your Terminal.app, for easy install of Command Line Tools.
+
 * **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew).
 
 Moreover, you might need more packages as follows.
@@ -13,9 +15,6 @@ Moreover, you might need more packages as follows.
 - mysql-devel (for kent-tools on CentOS)
 - imake (for openssl on CentOS)
 - python-setuptools (for cmake on CentOS)
-
-> You can use either openjdk or Oracle Java.
-
 
 Then clone STRTprep to your disk with a name as you like - `STRTprep.test` for example.
 
