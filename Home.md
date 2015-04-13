@@ -34,7 +34,7 @@ There is an installation script for additional softwares. The script installs Ho
 bin/install.sh
 ```
 
-After the installation, you need to load configuration written in `bin/setup.sh` as follows, everytime when you would like to proceed tasks within the project folder.
+After the installation, you need to load configuration written in `bin/setup.sh`, everytime when you would like to proceed tasks within the project folder.
 
 
 # Preparation of bowtie indexes
