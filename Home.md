@@ -53,7 +53,7 @@ You need to prepare three indexes for (i) phyX, (ii) genome+spike-in, and (iii) 
  - `bin/index_knownGene.sh`; create based on UCSC known genes at `src/ebwt/ver_knownGene/ref`
  - `bin/index_refGene.sh`; create based on RefSeq at `src/ebwt/ver_refGene/ref`
 
-The following is an example to build the indexes on hg19 and RefSeq.
+The following is an example to build the indexes on hg19 and RefSeq; the RefSeq transcritome index is at `src/ebwt/hg19_refGene.ref`.
 
 ```
 . bin/setup.sh
