@@ -36,11 +36,6 @@ bin/install.sh
 
 After the installation, you need to load configuration written in `bin/setup.sh` as follows, everytime when you would like to proceed tasks within the project folder.
 
-```
-cd STRTprep3.test
-. bin/setup.sh
-```
-
 
 # Preparation of bowtie indexes
 
