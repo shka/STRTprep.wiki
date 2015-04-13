@@ -48,8 +48,8 @@ You need to prepare three indexes for (i) phyX, (ii) genome+spike-in, and (iii) 
 2. Genome+spike-in index
  - `bin/index_hg19_ercc92_ynbA_u13369.sh`; create at `src/ebwt/hg19_ercc92_ynbA_u13369/ref`
  - `bin/index_mm9_ercc92_ynbA_bk000964.sh`; create at `src/ebwt/mm9_ercc92_ynbA_bk000964/ref`
- - `bin/index_canFam3_ercc92_ynbA.sh`; create at `src/ebwt/canFam3_ercc92_ynbA`
- - `bin/index_susScr3_ercc92_ynbA.sh`; create at `src/ebwt/susScr3_ercc92_ynbA`
+ - `bin/index_canFam3_ercc92_ynbA.sh`; create at `src/ebwt/canFam3_ercc92_ynbA/ref`
+ - `bin/index_susScr3_ercc92_ynbA.sh`; create at `src/ebwt/susScr3_ercc92_ynbA/ref`
 3. Transcriptome index; requires two options - (i) genome version, and (ii) genome+spike-in index
  - `bin/index_ensGene.sh`; create based on ENSEMBL at `src/ebwt/ver_ensGene/ref`
  - `bin/index_knownGene.sh`; create based on UCSC known genes at `src/ebwt/ver_knownGene/ref`
