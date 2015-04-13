@@ -64,3 +64,6 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 ```
 
+# Tips
+
+- Do not contain space (or special character, which you need escape) in the pathname of (sequence-/index-/etc-)files and your project folder.
