@@ -60,7 +60,7 @@ The following is an example to build the indexes on hg19 and RefSeq; the RefSeq 
 ```
 . bin/setup.sh
 bin/index_phyX.sh
-bin/index_index_hg19_ercc92_ynbA_u13369.sh
+bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 ```
 
