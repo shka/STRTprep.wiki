@@ -1,3 +1,5 @@
+STRTprep (https://github.com/shka/STRTprep) is an open-source software package for analysis of STRT RNA-seq data. The version 2 contains preprocessing step of the sequenced raw reads, alignments, quantitation, quality check, and moreover statistical test of the differential expression. The version 3 contains TFE-based quantification. This package can run on both Linux and OSX.
+
 # Installation of prerequisite softwares
 
 > This instruction is for the v3dev
@@ -19,22 +21,22 @@ Moreover, you might need more packages as follows.
 - python-setuptools (for cmake on CentOS)
 
 
-# Preparation of STRTprep for your project
+# Preparation of STRTprep folder for your project
 
-Then clone STRTprep to your disk with a name as you like - `STRTprep3.test` for example.
+STRTprep consists one folder containing configurations and scripts. One STRTprep folder is for one project. You can give any name for the project folder, but here we use `STRTprep3.test` for example.
 
 ```
 git clone -b v3dev https://github.com/shka/STRTprep.git STRTprep3.test
 cd STRTprep3.test
 ```
 
-There is an installation script for additional softwares. The script installs Homebrew or Linuxbrew, and more softwares to run analysis within your STRTprep. You need to run it only once when you create the project folder.
+There is a script for installation of the additionally required softwares. You need to run it only once when you create the project folder.
 
 ```
 bin/install.sh
 ```
 
-After the installation, you need to load configuration written in `bin/setup.sh`, everytime when you would like to proceed tasks within the project folder.
+After the installation, you need to load configuration written in `bin/setup.sh` into your shell environment, everytime when you would like to proceed tasks within the project folder.
 
 
 # Preparation of bowtie indexes
