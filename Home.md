@@ -67,3 +67,4 @@ bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 # Tips
 
 - Do not contain space (or special character, which you need escape) in the pathname of (sequence-/index-/etc-)files and your project folder.
+- Microsoft Office 2011 (for mac) uses ";" (semicolon) instead of "," as column separater, when you use OSX with Europian regions. Please change the primary "Language" at System Preferences to, for example, US, if you would like to edit the CSV (comma-separated-values) files for the pipeline.
