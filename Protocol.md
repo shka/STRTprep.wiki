@@ -148,4 +148,6 @@ This file contains only the qualified samples in `out/byGene/samples_all.xls` - 
 
 https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
 
+This figure is for overview of differential expression in all the qualified samples. The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
+
 
