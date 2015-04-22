@@ -27,7 +27,7 @@ rake gene > gene.log 2>&1
 
 > You can download sample raw sequences from https://ki.box.com/s/13lyx34ubuwuuvlh2k0bc54h72qy3313
 
-> See also a typical protocol [[on UPPMAX|Protocol#on-uppmax]].
+> See also a typical protocol [[on UPPMAX|UPPMAX#protocol]], when you run it on a typical PC-cluster system.
 
 ## Preparation of indexes
 
