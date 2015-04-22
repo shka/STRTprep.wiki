@@ -15,7 +15,7 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 # pause; edit conf.yaml and src/samples.csv
 rake -m -j `gnproc` qc > qc.log 2>&1
-# pause; check out/byGene/samples.xls
+# pause; check out/byGene/samples.xls & out/byGene/fig_heatmap_global.pdf
 rake gene > gene.log 2>&1
 # done! check out/byGene/diffexp.xls, and do more further analysis!
 ```
