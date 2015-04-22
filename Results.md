@@ -79,3 +79,5 @@ https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj
 - `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
 - `N|*library.well*|*name*`: Normalized expression level
 - `R|*library.well*|*name*`: Raw read count
+
+> [AutoFilter](https://support.office.com/en-ca/article/Quick-start-Filter-data-by-using-an-AutoFilter-08647e19-11d1-42f6-b376-27b932e186e0?ui=en-US&rs=en-CA&ad=CA) by Microsoft Excel is very useful to select the significantly fluctuated genes.
