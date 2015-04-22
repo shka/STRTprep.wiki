@@ -14,7 +14,7 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
-- [[Step 3|Protocol#quality-check]]: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
+- [[Step 3|Protocol#quality-check]]: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf`
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
@@ -107,9 +107,11 @@ The `src/samples.csv` file can contain any other columns about the sample/layout
 
 ## Quality check
 
-There are two important files about the quality check report, (i) `out/byGene/samples_all.csv` and (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format). The former one is the statistical report about the qualities by samples on the rows, the the latter is the report only about the qualified samples.
+There are three important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), and (iii) `out/byGene/fig_heatmap_global.pdf`. The former one is the statistical report about the qualities by samples on the rows, the the latter is the report only about the qualified samples.
 
-### `out/byGene/samples.csv`; quality check report
+### `out/byGene/samples_all.csv`; quality check report, all samples
+
+https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc
 
 - Columns `LIBRARY`, `WELL`, and `NAME`: Library name, well name and sample name, which were given by `src/samples.csv`.
 - `QUALIFIED_READS`: Read count just before the redundant-read exclusion
@@ -124,10 +126,26 @@ There are two important files about the quality check report, (i) `out/byGene/sa
 - `CODING_READS`: Read count, which are aligned within any exon or the proximal upstream (500bp) of coding gene sense strand
 - `CODING_5END_READS`: Read count, which are aligned within 5'-UTR or the proximal upstream of coding gene sense strand
 - `CODING_5END_RATE` = CODING_5END_READS / CODING_READS
-- `SPIKEIN_READS.OUTLIER`: TRUE if it is outlier of SPIKEIN_READS in the library; all samples in `out/byGene/samples.xls` must be FALSE
-- `MAPPED/SPIKEIN.OUTLIER`: TRUE if it is outlier of MAPPED/SPIKEIN in the library; all samples in `out/byGene/samples.xls` must be FALSE
-- `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
-- `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
+- `SPIKEIN_READS.OUTLIER`: TRUE if it is outlier of SPIKEIN_READS in the library
+- `MAPPED/SPIKEIN.OUTLIER`: TRUE if it is outlier of MAPPED/SPIKEIN in the library
+- `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library
+- `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library
 
-The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`.
+The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`, as below.
+
+- https://ki.box.com/s/cx99ft9dof67o6u4sfui4mv4vs5v8y76
+- https://ki.box.com/s/td2nyyy006ay63tdc018abj5c6re9oxb
+- https://ki.box.com/s/z9x4elckio8kmhrgvsv9jdelkip4jggo
+- https://ki.box.com/s/gmw5b50z39f2rens1it103mcyje2klws
+
+### `out/byGene/samples.xls`; quality check report, qualified samples only
+
+https://ki.box.com/s/barzu1mnjxftzoj69cuxtkffx5al2okg
+
+This file contains only the qualified samples in `out/byGene/samples_all.xls` - all samples must be that (i) `NAME` is not `NA`, and (ii) all '*.OUTLIER' values are FALSE.
+
+### `out/byGene/fig_heatmap_global.pdf`; heatmap and clustering of fluctuated gene expression in the qualified samples
+
+https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
+
 
