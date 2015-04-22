@@ -13,11 +13,11 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
-- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf` (see a [[section|Interpretation#quality-check]] in "Interpretation of the results")
+- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf` (see a [[section|Results#quality-check]] in "Interpretation of the results")
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
-- Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further (see a [[section|Interpretation#differential-expression-tests]] in "Interpretation of the results")!
+- Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further (see a [[section|Results#differential-expression-tests]] in "Interpretation of the results")!
 ```bash
 rake gene > gene.log 2>&1
 ```
