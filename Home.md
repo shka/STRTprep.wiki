@@ -6,6 +6,6 @@ STRTprep (https://github.com/shka/STRTprep) is an open-source software package f
 
 ## Contents
 
-1. [[Installation]] of the Pipeline
+1. [[Installation]] of STRTprep
 2. Preprocessing and Analysis [[Protocol]]
 3. [[Interpretation]] of the outputs
