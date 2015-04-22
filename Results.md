@@ -34,12 +34,7 @@ The two figures are for overview of differential expression in all the qualified
 - `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library
 - ... and the other columns given by `src/samples.csv`.
 
-The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`, as below.
-
-- https://ki.box.com/s/cx99ft9dof67o6u4sfui4mv4vs5v8y76
-- https://ki.box.com/s/td2nyyy006ay63tdc018abj5c6re9oxb
-- https://ki.box.com/s/z9x4elckio8kmhrgvsv9jdelkip4jggo
-- https://ki.box.com/s/gmw5b50z39f2rens1it103mcyje2klws
+The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf` (samples [1](https://ki.box.com/s/cx99ft9dof67o6u4sfui4mv4vs5v8y76), [2](https://ki.box.com/s/td2nyyy006ay63tdc018abj5c6re9oxb), [3](https://ki.box.com/s/z9x4elckio8kmhrgvsv9jdelkip4jggo), and [4](https://ki.box.com/s/gmw5b50z39f2rens1it103mcyje2klws)).
 
 ### `out/byGene/samples.xls`; quality check report, qualified samples only
 
