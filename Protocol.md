@@ -135,6 +135,7 @@ https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc
 - `MAPPED/SPIKEIN.OUTLIER`: TRUE if it is outlier of MAPPED/SPIKEIN in the library
 - `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library
 - `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library
+- ... and the other columns given by `src/samples.csv`.
 
 The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`, as below.
 
@@ -160,3 +161,23 @@ The pipeline selects fluctuated genes automatically by significance of coefficie
 https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
 
 ## Differential expression tests
+
+The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`) contains statistical results by protein coding genes on the rows, and the columns are as below.
+
+You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `q-value` and `fluctuation`.  
+
+### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
+
+https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj
+
+- Column `Gene`: Gene name
+- `fluctuation.global`: Adjusted p-value of relative fluctuation between the non-outlier wells
+- `Score.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
+- `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
+- `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
+- `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
+- `N|*library.well*|*name*`: Normalized read count
+- `R|*library.well*|*name*`: Raw read count
+
+
+
