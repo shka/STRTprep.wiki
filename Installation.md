@@ -1,4 +1,6 @@
-# Installation of prerequisite softwares
+# Installation of STRTprep
+
+## Installation of prerequisite softwares
 
 > This instruction is for the v3dev
 
@@ -19,7 +21,7 @@ Moreover, you might need more packages as follows.
 - python-setuptools (for cmake on CentOS)
 
 
-# Preparation of STRTprep folder for your project
+## Preparation of STRTprep folder for your project
 
 STRTprep consists one folder containing configurations and scripts. One STRTprep folder is for one project. You can give any name for the project folder, but here we use `STRTprep3.test` for example.
 
@@ -37,7 +39,7 @@ bin/install.sh
 After the installation, you need to load configuration written in `bin/setup.sh` into your shell environment, everytime when you would like to proceed tasks within the project folder.
 
 
-# Preparation of bowtie indexes
+## Preparation of bowtie indexes
 
 You need to prepare three indexes for (i) phyX, (ii) genome+spike-in, and (iii) transcriptome. There are scripts to build the indexes. 
 
@@ -62,7 +64,7 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 ```
 
-# Tips
+## Tips
 
 - Do not contain space (or special character, which you need escape) in the pathname of (sequence-/index-/etc-)files and your project folder.
 - Microsoft Office 2011 (for mac) uses ";" (semicolon) instead of "," as column separater, when you use OSX with Europian regions. Please change the primary "Language" at System Preferences to, for example, US, if you would like to edit the CSV (comma-separated-values) files for the pipeline.
