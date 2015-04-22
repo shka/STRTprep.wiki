@@ -1,7 +1,6 @@
 # Preprocessing and Analysis Protocol
 
 1. [[Typical protocol|Protocol#typical-protocol]]
-2. Typical protocol [[on UPPMAX|Protocol#on-uppmax]]
 
 ## Typical protocol
 
@@ -22,3 +21,5 @@ rake gene > gene.log 2>&1
 ```
 
 > You need `. bin/setup.sh` again before the steps 3 and 4, when you logout/exit before the step.
+
+> See also a typical protocol [[on UPPMAX|Protocol#on-uppmax]].
