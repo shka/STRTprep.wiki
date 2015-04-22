@@ -13,7 +13,7 @@ The two figures are for overview of differential expression in all the qualified
 
 ### `out/byGene/samples_all.csv`; quality check report, all samples
 
-https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc
+(ver.2; [sample](https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc))
 
 - Columns `LIBRARY`, `WELL`, and `NAME`: Library name, well name and sample name, which were given by `src/samples.csv`.
 - `QUALIFIED_READS`: Read count just before the redundant-read exclusion
@@ -43,19 +43,19 @@ The outlier wells are not used for further statistics, for example differential 
 
 ### `out/byGene/samples.xls`; quality check report, qualified samples only
 
-https://ki.box.com/s/barzu1mnjxftzoj69cuxtkffx5al2okg
+(ver.2; [sample](https://ki.box.com/s/barzu1mnjxftzoj69cuxtkffx5al2okg))
 
 This file contains only the qualified samples in `out/byGene/samples_all.xls` - all samples must be that (i) `NAME` is not `NA`, and (ii) all '*.OUTLIER' values are FALSE.
 
 ### `out/byGene/fig_heatmap_global.pdf`; heatmap and clustering of fluctuated gene expression in the qualified samples
 
-https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
+(ver.2; [sample](https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv))
 
 The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
 
 ### `out/byGene/fig_pca.pdf`; PCA plot in the qualified samples with the fluctuated gene expression
 
-https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
+(ver.2; [sample](https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf))
 
 ## Differential expression tests
 
@@ -69,7 +69,7 @@ Also, there are several heatmaps `out/byGene/fig_heatmap_diffexp*.pdf` automatic
 
 ### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
 
-https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj
+(ver.2; [sample](https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj))
 
 - Column `Gene`: Gene name
 - `fluctuation.global`: Adjusted p-value of relative fluctuation between the non-outlier wells
