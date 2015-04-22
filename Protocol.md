@@ -3,6 +3,7 @@
 1. Overview of [[a typical protocol|Protocol#typical-protocol]]
 2. Step 1: [[Preparation of indexes|Protocol#preparation-of-indexes]]
 3. Step 2: [[Configuration|Protocol#configuration]]
+4. Step 3: [[Quality check|Protocol#quality-check]]
 
 ## Typical protocol
 
@@ -13,7 +14,7 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
-- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
+- [[Step 3|Protocol#quality-check]]: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
@@ -23,6 +24,8 @@ rake gene > gene.log 2>&1
 ```
 
 > You need `. bin/setup.sh` again before the steps 3 and 4, when you logout/exit before the step.
+
+> You can download sample raw sequences from https://ki.box.com/s/13lyx34ubuwuuvlh2k0bc54h72qy3313
 
 > See also a typical protocol [[on UPPMAX|Protocol#on-uppmax]].
 
@@ -101,3 +104,6 @@ This is sample information and the study design, written by [CSV](https://tools.
 > `CLASS.TFE` is an experimental feature for the version 3.
 
 The `src/samples.csv` file can contain any other columns about the sample/layout information.
+
+## Quality check
+
