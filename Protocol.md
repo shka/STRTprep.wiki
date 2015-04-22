@@ -29,7 +29,7 @@ rake gene > gene.log 2>&1
 
 You need to prepare at least two indexes to align the STRT reads with (i) reference genome and spike-in, and (ii) reference transcriptome. Moreover, you may need to prepare one more index to exclude phyX sequences in the raw output reads, when the sequencing facility added. The following is an example to build the indexes on hg19 and RefSeq.
 
-```
+```bash
 . bin/setup.sh
 bin/index_phyX.sh
 bin/index_hg19_ercc92_ynbA_u13369.sh
