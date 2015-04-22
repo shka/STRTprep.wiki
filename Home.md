@@ -7,6 +7,7 @@ git clone -b v3dev https://github.com/shka/STRTprep.git STRTprep3.test
 cd STRTprep3.test
 bin/install.sh
 . bin/setup.sh
+# pause; choose reference genome and transcriptome
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 # pause; edit conf.yaml and src/samples.csv
