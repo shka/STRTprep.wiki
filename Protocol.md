@@ -1,10 +1,8 @@
 # Preprocessing and Analysis Protocol
 
 1. Overview of [[a typical protocol|Protocol#typical-protocol]]
-2. Step 1: [[Preparation of indexes|Protocol#preparation-of-indexes]]
-3. Step 2: [[Configuration|Protocol#configuration]]
-4. Step 3: [[Quality check|Protocol#quality-check]]
-5. Step 4: [[Differential expression tests|Protocol#differential-expression-tests]]
+2. Step 1 detail: [[Preparation of indexes|Protocol#preparation-of-indexes]]
+3. Step 2 detail: [[Configuration|Protocol#configuration]]
 
 ## Typical protocol
 
@@ -15,11 +13,11 @@ bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
-- [[Step 3|Protocol#quality-check]]: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf`
+- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf` (see a [[section|Interpretation#quality-check]] in "Interpretation of the results")
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
-- [[Step 4|Protocol#differential-expression-tests]]: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
+- Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further (see a [[section|Interpretation#differential-expression-tests]] in "Interpretation of the results")!
 ```bash
 rake gene > gene.log 2>&1
 ```
