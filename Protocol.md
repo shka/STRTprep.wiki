@@ -72,16 +72,30 @@ https://github.com/shka/STRTprep/blob/v3dev/conf.yaml
 
 This is information about your libraries, written by [YAML](http://www.yaml.org/start.html) format. You can edit it by any text editor.
 
-- Line 2-5: Lengths of UMI, barcode, gap and cDNA in each STRT read.
-- Line 6: Mapping file between barcode+gap sequences and well names; although there are two predefined mapping for 48-plex STRT with 6 bp barcodes (and 3 bp gap), (i) `src/barcodes.old.txt`, and (ii) `src/barcodes.txt`, but you can specify your own mapping.
-- Line 7: PhyX index; you need to specify if you need to exclude phyX sequences from the raw sequences.
-- Line 8: Genome index
-- Line 9: Transcriptome index
-- Line 10: Fluctuation p-value threshold for heatmaps
-- Line 11: Differential expression q-value threshold for heatmaps
-- Line 13: Name of the first library
-- Line 16 & 17: Fastq files for the first library
-- Line 18-22, 23-27, and 28-32: Configurations of the second to fourth libraries; you can remove or add the libraries according to your experiment.
+- Keys `UMI`, `BARCODE`, `GAP`, `CDNA` (lines 2-5): Lengths of UMI, barcode, gap and cDNA in each STRT read.
+- `LAYOUT` (line 6): Barcode layout file with barcode+gap sequences and well names; although there are two predefined mapping for 48-plex STRT with 6 bp barcodes (and 3 bp gap), (i) `src/barcodes.old.txt`, and (ii) `src/barcodes.txt`, but you can specify your own layout.
+- `PHYX` (line 7): PhyX index; you need to specify if you need to exclude phyX sequences from the raw sequences.
+- `GENOMESPIKERIBO` (line 8): Genome index
+- `TRANSCRIPT` (line 9): Transcriptome index
+- `FLUCTUATION` (line 10): Fluctuation p-value threshold for heatmaps
+- `DIFFEXP` (line 11): Differential expression q-value threshold for heatmaps
+- `TEST1` (line 13): `TEST1` itself is name of the first library; you can give any name as you want.
+- Line 16 & 17 after `FASTQS`: Raw sequences (fastq format) for the first library; you must give at least one, and you can give more sequences.
+- Line 18-22, 23-27, and 28-32: Configurations of the second to fourth libraries; you must give at least one, and you can give more libraries.
 
-### `src/samples.csv`; sample and statistics information
+### `src/samples.csv`; sample information and study design
 
+https://github.com/shka/STRTprep/blob/v3dev/src/samples.csv
+
+This is sample information and the study design, written by [CSV](https://tools.ietf.org/html/rfc4180) format. You can edit it by various spreadsheet editor, for example Microsoft Excel.
+
+- Column `LIBRARY`: Library name
+- `WELL`: Well name, based on the barcode layout
+- `NAME`: Sample name; "NA" in case of empty or ignore
+- `CLASS.TFE` (experimental): Sample class name for transcript assembly and TFE definition; "NA" in case of empty or ignore
+- `CLASS.n` (n=0, 1, ...): Sample class number for differential expression test; 1 or 2 for two class comparison; 1, 2, 3, … for multiclass comparison; "NA" in case of empty or ignore
+- `BLOCK.n` (n=0, 1, ...): Permutation block number for the differential expression test; 1, 2, … ; identical number is assigned to a pair for the paired comparison, to a same gender, and/or to a library for canceling of library bias, for example; "NA" in case of empty or ignore
+
+The `src/samples.csv` file can contain any other columns about the sample/layout information.
+
+> Microsoft Office uses ";" (semicolon) instead of "," (colon) as column separater, when you your computer with European environment. In case of OSX, please change the primary "Language" of your OSX at System Preferences to, for example, US.
