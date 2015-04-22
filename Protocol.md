@@ -165,8 +165,8 @@ https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
 The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`) contains statistical results by protein coding genes on the rows, and the columns are as below. There are three important purposes for this table.
 
 1. You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `q-value` and `fluctuation`.
-2. You can find the normalized expression changes in your genes of interest, and draw the figure by any your favorite tool, for example R.
-3. You can apply the other statistics using the other third-party tools with the raw read counts.
+2. You can find the normalized expression changes in your genes of interest, and draw the figure by any your favorite tool, for example R or Microsoft Excel.
+3. You can apply the other statistics using the other third-party tools with the raw read counts or the normalized expression levels.
 
 ### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
 
@@ -178,7 +178,7 @@ https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj
 - `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
 - `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
 - `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
-- `N|*library.well*|*name*`: Normalized read count
+- `N|*library.well*|*name*`: Normalized expression level
 - `R|*library.well*|*name*`: Raw read count
 
 
