@@ -1,6 +1,6 @@
 # Preprocessing and Analysis Protocol
 
-1. [[Typical protocol|#typical-protocol]]
+1. [[Typical protocol|Protocol#typical-protocol]]
 
 ## Typical protocol
 
