@@ -8,17 +8,19 @@ To run STRTprep, you need (i) OSX or Linux, (ii) at least 8GB RAM, and (iii) eno
 
 First of all, you need to install several softwares to use Homebrew/Linuxbrew package management framework; STRTprep installs additional softwares via the Homebrew/Linuxbrew.
 
-* **OSX** - Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode.
+### OSX
+
+- Check [Requirements](https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Installation.md#requirements) of [Homebrew](https://github.com/Homebrew/homebrew), and install Command Line Tool for Xcode.
 
 > DO NOT UPGRADE/INSTALL the Command Line Tools for Xcode version 6.3, released in April 8th! ([why?](http://stackoverflow.com/questions/29529455/missing-c-header-debug-after-updating-osx-command-line-tools-6-3)) Solution is downgrade to the version 6.2 - you can get the old version from [Xcode at Apple developer center](https://developer.apple.com/downloads/index.action?q=xcode). I did not test the version 6.3.1 in April 21st yet.
 
-* **Linux** - Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew).
+### Linux
 
-Moreover, installation of the following softwares might help you and Homebrew/Linuxbrew.
-
-- mysql-devel (for kent-tools on CentOS)
-- imake (for openssl on CentOS)
-- python-setuptools (for cmake on CentOS)
+- Check [Dependencies](https://github.com/Homebrew/linuxbrew#dependencies) of [Linuxbrew](https://github.com/Homebrew/linuxbrew).
+- Installation of the following softwares **might** help you and Linuxbrew.
+  - mysql-devel (for kent-tools on CentOS)
+  - imake (for openssl on CentOS)
+  - python-setuptools (for cmake on CentOS)
 
 ## Preparation of STRTprep folder for your project
 
