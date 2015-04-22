@@ -108,7 +108,11 @@ The `src/samples.csv` file can contain any other columns about the sample/layout
 
 ## Quality check
 
-There are three important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), and (iii) `out/byGene/fig_heatmap_global.pdf`. The former one is the statistical report about the qualities by samples on the rows, the the latter is the report only about the qualified samples.
+There are three important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), and (iii) `out/byGene/fig_heatmap_global.pdf`.
+
+The former table is the statistical report about the qualities by samples on the rows, and the the latter one is the report only about the qualified samples. You must check whether there are enough number of qualified samples for your study.
+
+The last figure is for overview of differential expression in all the qualified samples. According to the clustering result, you can find (i) major variation in your samples, (ii) library bias, (iii) sample batch bias, (iv) outliers in the expression profile, due to sampling/experimental error, and so on. You can design the study again by re-editing of `src/samples.csv` based on this figure.
 
 ### `out/byGene/samples_all.csv`; quality check report, all samples
 
@@ -149,8 +153,7 @@ This file contains only the qualified samples in `out/byGene/samples_all.xls` - 
 
 https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
 
-This figure is for overview of differential expression in all the qualified samples. The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
+The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
 
 ## Differential expression tests
-
 
