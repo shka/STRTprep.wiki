@@ -4,6 +4,7 @@
 2. Step 1: [[Preparation of indexes|Protocol#preparation-of-indexes]]
 3. Step 2: [[Configuration|Protocol#configuration]]
 4. Step 3: [[Quality check|Protocol#quality-check]]
+5. Step 4: [[Differential expression tests|Protocol#differential-expression-tests]]
 
 ## Typical protocol
 
@@ -18,7 +19,7 @@ bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
-- Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
+- [[Step 4|Protocol#differential-expression-tests]]: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
 ```bash
 rake gene > gene.log 2>&1
 ```
@@ -149,5 +150,7 @@ This file contains only the qualified samples in `out/byGene/samples_all.xls` - 
 https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
 
 This figure is for overview of differential expression in all the qualified samples. The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
+
+## Differential expression tests
 
 
