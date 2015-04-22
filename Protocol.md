@@ -162,9 +162,11 @@ https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
 
 ## Differential expression tests
 
-The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`) contains statistical results by protein coding genes on the rows, and the columns are as below.
+The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`) contains statistical results by protein coding genes on the rows, and the columns are as below. There are three important purposes for this table.
 
-You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `q-value` and `fluctuation`.  
+1. You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `q-value` and `fluctuation`.
+2. You can find the normalized expression changes in your genes of interest, and draw the figure by any your favorite tool, for example R.
+3. You can apply the other statistics using the other third-party tools with the raw read counts.
 
 ### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
 
