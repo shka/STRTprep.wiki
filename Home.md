@@ -4,4 +4,4 @@ STRTprep (https://github.com/shka/STRTprep) is an open-source software package f
 
 # Contents
 
-1. [Installation].
+1. [[Installation]]
