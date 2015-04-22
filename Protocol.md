@@ -129,3 +129,5 @@ There are two important files about the quality check report, (i) `out/byGene/sa
 - `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
 - `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
 
+The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`.
+
