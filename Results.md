@@ -1,5 +1,8 @@
 # Interpretation of the results
 
+1. [[Quality check|Results#quality-check]]
+2. [[Differential expression tests|Results#differential-expression-tests]]
+
 ## Quality check
 
 There are four important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), (iii) `out/byGene/fig_heatmap_global.pdf` and (iv) `out/byGene/fig_pca.pdf`.
