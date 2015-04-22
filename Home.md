@@ -2,6 +2,6 @@ STRTprep (https://github.com/shka/STRTprep) is an open-source software package f
 
 > The current version is 1; users can "try" the version 2 and 3.
 
-# Contents
+## Contents
 
 1. [[Installation]]
