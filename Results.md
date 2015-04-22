@@ -62,7 +62,7 @@ https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
 The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`, which is identical content but different format) contains statistical results by protein coding genes on the rows, and the columns are as below. There are three important purposes for this table.
 
 1. You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `qvalue` and `fluctuation`.
-2. You can find the normalized expression changes in your genes of interest, and draw the figure by any your favorite tool, for example R or Microsoft Excel.
+2. You can find the normalized expression levels in your genes of interest, and draw the figure by any your favorite tool, for example R or Microsoft Excel.
 3. You can apply the other statistics using the other third-party tools with the raw read counts or the normalized expression levels (and we are grateful if you could provide the analysis code!).
 
 Also, there are several heatmaps `out/byGene/fig_heatmap_diffexp*.pdf` automatically (where `*` is the test number given in `src/samples.csv`) if there are significantly regulated genes. The pipeline selects significantly regulated genes automatically by both of `qvalue` and `fluctuation` thresholds given in `conf.yaml`.
