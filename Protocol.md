@@ -89,6 +89,8 @@ https://github.com/shka/STRTprep/blob/v3dev/src/samples.csv
 
 This is sample information and the study design, written by [CSV](https://tools.ietf.org/html/rfc4180) format. You can edit it by various spreadsheet editor, for example Microsoft Excel.
 
+> Microsoft Office uses ";" (semicolon) instead of "," (colon) as column separater, when you your computer with European environment. In case of OSX, please change the primary "Language" of your OSX at System Preferences to, for example, US.
+
 - Column `LIBRARY`: Library name
 - `WELL`: Well name, based on the barcode layout
 - `NAME`: Sample name; "NA" in case of empty or ignore
@@ -96,6 +98,6 @@ This is sample information and the study design, written by [CSV](https://tools.
 - `CLASS.n` (n=0, 1, ...): Sample class number for differential expression test; 1 or 2 for two class comparison; 1, 2, 3, … for multiclass comparison; "NA" in case of empty or ignore
 - `BLOCK.n` (n=0, 1, ...): Permutation block number for the differential expression test; 1, 2, … ; identical number is assigned to a pair for the paired comparison, to a same gender, and/or to a library for canceling of library bias, for example; "NA" in case of empty or ignore
 
-The `src/samples.csv` file can contain any other columns about the sample/layout information.
+> `CLASS.TFE` is an experimental feature for the version 3.
 
-> Microsoft Office uses ";" (semicolon) instead of "," (colon) as column separater, when you your computer with European environment. In case of OSX, please change the primary "Language" of your OSX at System Preferences to, for example, US.
+The `src/samples.csv` file can contain any other columns about the sample/layout information.
