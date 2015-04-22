@@ -26,4 +26,4 @@ rake gene > gene.log 2>&1
 
 1. [[Installation]] of STRTprep
 2. Preprocessing and Analysis [[Protocol]]
-3. [[Interpretation]] of the results
+3. Interpretation of the [[Results]]
