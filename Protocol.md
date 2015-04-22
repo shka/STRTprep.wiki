@@ -107,3 +107,25 @@ The `src/samples.csv` file can contain any other columns about the sample/layout
 
 ## Quality check
 
+There are two important files about the quality check report, (i) `out/byGene/samples_all.csv` and (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format). The former one is the statistical report about the qualities by samples on the rows, the the latter is the report only about the qualified samples.
+
+### `out/byGene/samples.csv`; quality check report
+
+- Columns `LIBRARY`, `WELL`, and `NAME`: Library name, well name and sample name, which were given by `src/samples.csv`.
+- `QUALIFIED_READS`: Read count just before the redundant-read exclusion
+- `TOTAL_READS`: Read count just after the redundant-read exclusion
+- `REDUNDANCY`:	= QUALIFIED_READ / TOTAL_READS
+- `MAPPED_READS`: Read count, which are aligned at only one location
+- `MAPPED_RATE`: = MAPPED_READS / TOTAL_READS
+- `SPIKEIN_READS`: Read count, which are aligned on spike-in sense strand
+- `MAPPED/SPIKEIN`: ~ Relative abundance of endogenous polyA+ transcripts
+- `SPIKEIN_5END_READS`: Read count, which are aligned within 5'-end 50 nt region of spike-in sense strand
+- `SPIKEIN_5END_RATE`: = SPIKEIN_5END_READS / SPIKEIN_READS
+- `CODING_READS`: Read count, which are aligned within any exon or the proximal upstream (500bp) of coding gene sense strand
+- `CODING_5END_READS`: Read count, which are aligned within 5'-UTR or the proximal upstream of coding gene sense strand
+- `CODING_5END_RATE` = CODING_5END_READS / CODING_READS
+- `SPIKEIN_READS.OUTLIER`: TRUE if it is outlier of SPIKEIN_READS in the library; all samples in `out/byGene/samples.xls` must be FALSE
+- `MAPPED/SPIKEIN.OUTLIER`: TRUE if it is outlier of MAPPED/SPIKEIN in the library; all samples in `out/byGene/samples.xls` must be FALSE
+- `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
+- `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library; all samples in `out/byGene/samples.xls` must be FALSE
+
