@@ -1,6 +1,7 @@
 # Preprocessing and Analysis Protocol
 
-1. [[Typical protocol|Protocol#typical-protocol]]
+1. Overview of [[a typical protocol|Protocol#typical-protocol]]
+2. Step 1: [[Preparation of indexes|Protocol#preparation-of-indexes]]
 
 ## Typical protocol
 
