@@ -1,5 +1,3 @@
-STRTprep (https://github.com/shka/STRTprep) is an open-source software package for analysis of STRT RNA-seq data. The version 2 contains preprocessing step of the sequenced raw reads, alignments, quantitation, quality check, and moreover statistical test of the differential expression. The version 3 contains TFE-based quantification. This package can run on both Linux and OSX.
-
 # Installation of prerequisite softwares
 
 > This instruction is for the v3dev
