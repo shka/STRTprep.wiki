@@ -1,1 +1,76 @@
 # Interpretation of the results
+
+## Quality check
+
+There are four important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), (iii) `out/byGene/fig_heatmap_global.pdf` and (iv) `out/byGene/fig_pca.pdf`.
+
+The former table is the statistical report about the qualities by samples on the rows, and the the latter one is the report only about the qualified samples. You must check whether there are enough number of qualified samples for your study.
+
+The two figures are for overview of differential expression in all the qualified samples. According to the results, you can find (i) major variation in your samples, (ii) library bias, (iii) sample batch bias, (iv) outlier samples in the expression profile, due to sampling/experimental errors in the sample preparation steps (rather than technical errors during STRT library preparation/sequencing), and so on. You can design the study again by re-editing of `src/samples.csv` based on this figure.
+
+### `out/byGene/samples_all.csv`; quality check report, all samples
+
+https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc
+
+- Columns `LIBRARY`, `WELL`, and `NAME`: Library name, well name and sample name, which were given by `src/samples.csv`.
+- `QUALIFIED_READS`: Read count just before the redundant-read exclusion
+- `TOTAL_READS`: Read count just after the redundant-read exclusion
+- `REDUNDANCY`:	= QUALIFIED_READ / TOTAL_READS
+- `MAPPED_READS`: Read count, which are aligned at only one location
+- `MAPPED_RATE`: = MAPPED_READS / TOTAL_READS
+- `SPIKEIN_READS`: Read count, which are aligned on spike-in sense strand
+- `MAPPED/SPIKEIN`: ~ Relative abundance of endogenous polyA+ transcripts
+- `SPIKEIN_5END_READS`: Read count, which are aligned within 5'-end 50 nt region of spike-in sense strand
+- `SPIKEIN_5END_RATE`: = SPIKEIN_5END_READS / SPIKEIN_READS
+- `CODING_READS`: Read count, which are aligned within any exon or the proximal upstream (500bp) of coding gene sense strand
+- `CODING_5END_READS`: Read count, which are aligned within 5'-UTR or the proximal upstream of coding gene sense strand
+- `CODING_5END_RATE` = CODING_5END_READS / CODING_READS
+- `SPIKEIN_READS.OUTLIER`: TRUE if it is outlier of SPIKEIN_READS in the library
+- `MAPPED/SPIKEIN.OUTLIER`: TRUE if it is outlier of MAPPED/SPIKEIN in the library
+- `SPIKEIN_5END_RATE.OUTLIER`: TRUE if it is outlier of SPIKEIN_5END_RATE in the library
+- `CODING_5END_RATE.OUTLIER`: TRUE if it is outlier of CODING_5END_RATE in the library
+- ... and the other columns given by `src/samples.csv`.
+
+The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf`, as below.
+
+- https://ki.box.com/s/cx99ft9dof67o6u4sfui4mv4vs5v8y76
+- https://ki.box.com/s/td2nyyy006ay63tdc018abj5c6re9oxb
+- https://ki.box.com/s/z9x4elckio8kmhrgvsv9jdelkip4jggo
+- https://ki.box.com/s/gmw5b50z39f2rens1it103mcyje2klws
+
+### `out/byGene/samples.xls`; quality check report, qualified samples only
+
+https://ki.box.com/s/barzu1mnjxftzoj69cuxtkffx5al2okg
+
+This file contains only the qualified samples in `out/byGene/samples_all.xls` - all samples must be that (i) `NAME` is not `NA`, and (ii) all '*.OUTLIER' values are FALSE.
+
+### `out/byGene/fig_heatmap_global.pdf`; heatmap and clustering of fluctuated gene expression in the qualified samples
+
+https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
+
+The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
+
+### `out/byGene/fig_pca.pdf`; PCA plot in the qualified samples with the fluctuated gene expression
+
+https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
+
+## Differential expression tests
+
+The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`, which is identical content but different format) contains statistical results by protein coding genes on the rows, and the columns are as below. There are three important purposes for this table.
+
+1. You can find the differentially regulated genes from this table. Reasonable thresholding is by both of `q-value` and `fluctuation`.
+2. You can find the normalized expression changes in your genes of interest, and draw the figure by any your favorite tool, for example R or Microsoft Excel.
+3. You can apply the other statistics using the other third-party tools with the raw read counts or the normalized expression levels (and we are grateful if you could provide the analysis code!).
+
+### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
+
+https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj
+
+- Column `Gene`: Gene name
+- `fluctuation.global`: Adjusted p-value of relative fluctuation between the non-outlier wells
+- `Score.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
+- `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
+- `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
+- `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
+- `N|*library.well*|*name*`: Normalized expression level
+- `R|*library.well*|*name*`: Raw read count
