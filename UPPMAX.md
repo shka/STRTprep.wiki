@@ -18,6 +18,7 @@ sbatch -A bXXXXXXX -t 12:00:00 -p core -n 1 <<EOF
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 EOF
+```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
 ```bash
