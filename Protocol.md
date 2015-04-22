@@ -27,19 +27,28 @@ rake gene > gene.log 2>&1
 
 ## Preparation of indexes
 
-You need to prepare three indexes for (i) phyX, (ii) genome+spike-in, and (iii) transcriptome. There are scripts to build the indexes. 
+You need to prepare at least two indexes to align the STRT reads with (i) reference genome and spike-in, and (ii) reference transcriptome. Moreover, you may need to prepare one more index to exclude phyX sequences in the raw output reads, when the sequencing facility added.
 
-1. PhyX index
- - `bin/index_phyX.sh`; create at `src/ebwt/phyX/ref`
-2. Genome+spike-in index
- - `bin/index_hg19_ercc92_ynbA_u13369.sh`; create at `src/ebwt/hg19_ercc92_ynbA_u13369/ref`
- - `bin/index_mm9_ercc92_ynbA_bk000964.sh`; create at `src/ebwt/mm9_ercc92_ynbA_bk000964/ref`
- - `bin/index_canFam3_ercc92_ynbA.sh`; create at `src/ebwt/canFam3_ercc92_ynbA/ref`
- - `bin/index_susScr3_ercc92_ynbA.sh`; create at `src/ebwt/susScr3_ercc92_ynbA/ref`
-3. Transcriptome index; requires two options - (i) genome version, and (ii) genome+spike-in index
- - `bin/index_ensGene.sh`; create based on ENSEMBL at `src/ebwt/ver_ensGene/ref`
- - `bin/index_knownGene.sh`; create based on UCSC known genes at `src/ebwt/ver_knownGene/ref`
- - `bin/index_refGene.sh`; create based on RefSeq at `src/ebwt/ver_refGene/ref`
+### Index of reference genome and spike-in
+
+Currently there are four scripts to prepare index of the reference genome and the spike-ins.
+
+- `bin/index_hg19_ercc92_ynbA_u13369.sh` creates index of (i) human hg19 genome, (ii) ERCC92 spike-ins, (iii) ynbA spike-in, and (iv) U13360, at `src/ebwt/hg19_ercc92_ynbA_u13369/ref`
+- `bin/index_mm9_ercc92_ynbA_bk000964.sh`; create at `src/ebwt/mm9_ercc92_ynbA_bk000964/ref`
+- `bin/index_canFam3_ercc92_ynbA.sh`; create at `src/ebwt/canFam3_ercc92_ynbA/ref`
+- `bin/index_susScr3_ercc92_ynbA.sh`; create at `src/ebwt/susScr3_ercc92_ynbA/ref`
+
+### Index of reference transcriptome
+
+It requires two options - (i) genome version, and (ii) genome+spike-in index
+
+- `bin/index_ensGene.sh`; create based on ENSEMBL at `src/ebwt/ver_ensGene/ref`
+- `bin/index_knownGene.sh`; create based on UCSC known genes at `src/ebwt/ver_knownGene/ref`
+- `bin/index_refGene.sh`; create based on RefSeq at `src/ebwt/ver_refGene/ref`
+
+### Index of PhyX
+
+- `bin/index_phyX.sh`; create at `src/ebwt/phyX/ref`
 
 The following is an example to build the indexes on hg19 and RefSeq; the RefSeq transcritome index is at `src/ebwt/hg19_refGene.ref`.
 
