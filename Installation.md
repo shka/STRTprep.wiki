@@ -38,7 +38,3 @@ There is a script for installation of the additionally required softwares. You n
 ```
 bin/install.sh
 ```
-
-## Tips
-
-- Microsoft Office 2011 (for mac) uses ";" (semicolon) instead of "," as column separater, when you use OSX with Europian regions. Please change the primary "Language" at System Preferences to, for example, US, if you would like to edit the CSV (comma-separated-values) files for the pipeline.
