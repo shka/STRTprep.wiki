@@ -26,7 +26,7 @@ rake gene > gene.log 2>&1
 
 > You need `. bin/setup.sh` again before the steps 3 and 4, when you logout/exit before the step.
 
-> You can download sample raw sequences from https://ki.box.com/s/13lyx34ubuwuuvlh2k0bc54h72qy3313
+> You can download sample raw sequences from https://ki.box.com/s/13lyx34ubuwuuvlh2k0bc54h72qy3313 ; however, the sample data are quite small, and do not link with `src/samples.csv`.
 
 > See also a typical protocol [[on UPPMAX|UPPMAX#protocol]], when you run it on a typical PC-cluster system.
 
@@ -108,11 +108,11 @@ The `src/samples.csv` file can contain any other columns about the sample/layout
 
 ## Quality check
 
-There are three important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), and (iii) `out/byGene/fig_heatmap_global.pdf`.
+There are four important files about the quality check report, (i) `out/byGene/samples_all.csv`, (ii) `out/byGene/samples.xls` (or `out/byGene/samples.csv`, which is identical content but different format), (iii) `out/byGene/fig_heatmap_global.pdf` and (iv) `out/byGene/fig_pca.pdf`.
 
 The former table is the statistical report about the qualities by samples on the rows, and the the latter one is the report only about the qualified samples. You must check whether there are enough number of qualified samples for your study.
 
-The last figure is for overview of differential expression in all the qualified samples. According to the clustering result, you can find (i) major variation in your samples, (ii) library bias, (iii) sample batch bias, (iv) outliers in the expression profile, due to sampling/experimental error, and so on. You can design the study again by re-editing of `src/samples.csv` based on this figure.
+The two figures are for overview of differential expression in all the qualified samples. According to the results, you can find (i) major variation in your samples, (ii) library bias, (iii) sample batch bias, (iv) outlier samples in the expression profile, due to sampling/experimental errors in the sample preparation steps (rather than technical errors during STRT library preparation/sequencing), and so on. You can design the study again by re-editing of `src/samples.csv` based on this figure.
 
 ### `out/byGene/samples_all.csv`; quality check report, all samples
 
@@ -155,5 +155,8 @@ https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv
 
 The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
 
-## Differential expression tests
+### `out/byGene/fig_pca.pdf`; PCA plot in the qualified samples with the fluctuated gene expression
 
+https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf
+
+## Differential expression tests
