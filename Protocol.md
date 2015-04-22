@@ -94,8 +94,8 @@ This is sample information and the study design, written by [CSV](https://tools.
 
 > Microsoft Office uses ";" (semicolon) instead of "," (colon) as column separater, when you your computer with European environment. In case of OSX, please change the primary "Language" of your OSX at System Preferences to, for example, US.
 
-- Column `LIBRARY`: Library name
-- `WELL`: Well name, based on the barcode layout
+- Column `LIBRARY`: Library name, given in `conf.yaml`
+- `WELL`: Well name, based on the barcode layout, specified in `conf.yaml`
 - `NAME`: Sample name; "NA" in case of empty or ignore
 - `CLASS.TFE` (experimental): Sample class name for transcript assembly and TFE definition; "NA" in case of empty or ignore
 - `CLASS.n` (n=0, 1, ...): Sample class number for differential expression test; 1 or 2 for two class comparison; 1, 2, 3, … for multiclass comparison; "NA" in case of empty or ignore
