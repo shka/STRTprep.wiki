@@ -2,6 +2,7 @@
 
 1. Overview of [[a typical protocol|Protocol#typical-protocol]]
 2. Step 1: [[Preparation of indexes|Protocol#preparation-of-indexes]]
+3. Step 2: [[Configuration|Protocol#configuration]]
 
 ## Typical protocol
 
@@ -11,7 +12,7 @@
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
-- Step 2: Edit `conf.yaml` and `src/samples.csv`
+- [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
@@ -60,3 +61,27 @@ While update of the genome sequence is rarely, the reference transcriptome updat
 ### Index of PhyX
 
 - `bin/index_phyX.sh` creates index at `src/ebwt/phyX/ref`
+
+## Configuration
+
+There are two configuration files in your STRTprep project folder, (i) `conf.yaml`, and (ii) `src/samples.csv`. 
+
+### `conf.yaml`; STRT library information
+
+https://github.com/shka/STRTprep/blob/v3dev/conf.yaml
+
+This is information about your libraries, written by [YAML](http://www.yaml.org/start.html) format. You can edit it by any text editor.
+
+- Line 2-5: Lengths of UMI, barcode, gap and cDNA in each STRT read.
+- Line 6: Mapping file between barcode+gap sequences and well names; although there are two predefined mapping for 48-plex STRT with 6 bp barcodes (and 3 bp gap), (i) `src/barcodes.old.txt`, and (ii) `src/barcodes.txt`, but you can specify your own mapping.
+- Line 7: PhyX index; you need to specify if you need to exclude phyX sequences from the raw sequences.
+- Line 8: Genome index
+- Line 9: Transcriptome index
+- Line 10: Fluctuation p-value threshold for heatmaps
+- Line 11: Differential expression q-value threshold for heatmaps
+- Line 13: Name of the first library
+- Line 16 & 17: Fastq files for the first library
+- Line 18-22, 23-27, and 28-32: Configurations of the second to fourth libraries; you can remove or add the libraries according to your experiment.
+
+### `src/samples.csv`; sample and statistics information
+
