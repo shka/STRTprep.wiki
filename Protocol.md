@@ -95,12 +95,10 @@ This is sample information and the study design, written by [CSV](https://tools.
 
 - Column `LIBRARY`: Library name, given in `conf.yaml`
 - `WELL`: Well name, based on the barcode layout, specified in `conf.yaml`
-- `NAME`: Sample name; "NA" in case of empty or ignore
+- `NAME`: Sample name; "NA" in case of empty or ignore; " " (space) characters at the end of the name values are prohibited.
 - `CLASS.TFE` (experimental): Sample class name for transcript assembly and TFE definition; "NA" in case of empty or ignore
 - `CLASS.n` (n=0, 1, ...): Sample class number for differential expression test; 1 or 2 for two class comparison; 1, 2, 3, … for multiclass comparison; "NA" in case of empty or ignore
 - `BLOCK.n` (n=0, 1, ...): Permutation block number for the differential expression test; 1, 2, … ; identical number is assigned to a pair for the paired comparison, to a same gender, and/or to a library for canceling of library bias, for example; "NA" in case of empty or ignore
-
-> No " " (space) characters at the end of the name values.
 
 > `CLASS.TFE` is an experimental feature for the version 3.
 
