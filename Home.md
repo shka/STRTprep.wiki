@@ -25,6 +25,7 @@ rake -m -j `gnproc` qc > qc.log 2>&1
 # STEP 4
 rake gene > gene.log 2>&1
 ## pause; check gene.log, out/byGene/diffexp.xls & out/byGene/plugins_*
+##        go back to the step 2 when you would like to compare more
 
 # DONE! Enjoy more further analysis!
 ```
