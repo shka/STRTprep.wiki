@@ -5,22 +5,31 @@ STRTprep (https://github.com/shka/STRTprep) is an open-source software package f
 ... Edit two files to describe your experiment and study design, and run the pipeline as below, then you can finish from preprocessing until differential expression tests. Enjoy more further downstream analysis!
 
 ```bash
-# pause; decide name and the location of your project folder - now './STRTprep3.test'
-git clone -b v3dev https://github.com/shka/STRTprep.git STRTprep3.test
-cd STRTprep3.test
+# STEP 1
+## pause; decide name and the location of your project folder - now './STRTprep2.test'
+git clone https://github.com/shka/STRTprep.git STRTprep2.test
+cd STRTprep2.test
 bin/install.sh
 . bin/setup.sh
-# pause; choose reference genome and transcriptome - now hg19 and RefSeq
+## pause; choose reference genome and transcriptome - now hg19 and RefSeq
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
-# pause; edit conf.yaml and src/samples.csv
+
+# STEP 2
+## pause; edit conf.yaml and src/samples.csv
+
+# STEP 3
 rake -m -j `gnproc` qc > qc.log 2>&1
-# pause; check out/byGene/samples.xls & out/byGene/fig_heatmap_global.pdf
+## pause; check qc.log & out/byGene/samples.xls
+
+# STEP 4
 rake gene > gene.log 2>&1
-# done! check out/byGene/diffexp.xls & out/byGene/fig_heatmap_diffexp*.pdf, and do more further analysis!
+## pause; check gene.log, out/byGene/diffexp.xls & out/byGene/plugins_*
+
+# DONE! Enjoy more further analysis!
 ```
 
-> The current version is 1; users can "try" the version 2 and 3.
+> The current version is 2, but there is the version 3 beta.
 
 ## Contents
 
