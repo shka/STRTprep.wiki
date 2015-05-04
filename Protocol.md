@@ -92,7 +92,7 @@ There are two configuration files in your STRTprep project folder, (i) `conf.yam
 
 ### `conf.yaml`; STRT library information
 
-https://github.com/shka/STRTprep/blob/v3dev/conf.yaml
+https://github.com/shka/STRTprep/blob/2.0.0/conf.yaml
 
 This is information about your libraries, written by [YAML](http://www.yaml.org/start.html) format. You can edit it by any text editor.
 
@@ -109,7 +109,7 @@ This is information about your libraries, written by [YAML](http://www.yaml.org/
 
 ### `src/samples.csv`; sample information and study design
 
-https://github.com/shka/STRTprep/blob/v3dev/src/samples.csv
+https://github.com/shka/STRTprep/blob/2.0.0/src/samples.csv
 
 This is sample information and the study design, written by [CSV](https://tools.ietf.org/html/rfc4180) format. You can edit it by various spreadsheet editor, for example Microsoft Excel.
 
