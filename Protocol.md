@@ -6,14 +6,17 @@
 
 ## Typical protocol
 
-- [[Step 1|Protocol#preparation-of-indexes]]: Build indexes of reference genome and transcriptome, like as
+- [[Step 1|Protocol#pipeline-setup]]: Prepare your project folder, and build indexes of reference genome and transcriptome, like as
 ```bash
+git clone https://github.com/shka/STRTprep.git STRTprep2.test
+cd STRTprep2.test
+bin/install.sh
 . bin/setup.sh
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
-- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` and `out/byGene/fig_heatmap_global.pdf` (see a [[section|Results#quality-check]] in "Interpretation of the results")
+- Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` (see a [[section|Results#quality-check]] in "Interpretation of the results")
 ```bash
 rake -m -j `gnproc` qc > qc.log 2>&1
 ```
@@ -28,7 +31,26 @@ rake gene > gene.log 2>&1
 
 > See also a typical protocol [[on UPPMAX|UPPMAX#protocol]], when you run it on a typical PC-cluster system.
 
-## Preparation of indexes
+## Pipeline setup
+
+### Preparation of project folder
+
+STRTprep consists one folder containing configurations and scripts. It creates output files also in the folder after the execution. Therefore, one STRTprep folder is only for one project. You can give any name for the project folder, but here we use `STRTprep3.test` for example.
+
+```
+git clone https://github.com/shka/STRTprep.git STRTprep2.test
+cd STRTprep2.test
+```
+
+> Do not contain space (or special character, which you need escape) in the pathname of (sequence-/index-/etc-)files and your project folder.
+
+There is a script for installation of the additionally required softwares. You need to run it only once when you create the project folder, but before execution of the pipeline.
+
+```
+bin/install.sh
+```
+
+### Preparation of indexes
 
 You need to prepare at least two indexes to align the STRT reads with (i) reference genome and spike-in, and (ii) reference transcriptome. Moreover, you may need to prepare one more index to exclude phyX sequences in the raw output reads, when the sequencing facility added. The following is an example to build the indexes on hg19 and RefSeq.
 
@@ -41,7 +63,7 @@ bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 
 These indexes are for bowtie version 1, so you can build index as you want (and we are grateful if you could provide the build code!).
 
-### Index of reference genome and spike-in
+#### Index of reference genome and spike-in
 
 Currently there are four scripts to prepare index of the reference genome and the spike-ins.
 
@@ -50,7 +72,7 @@ Currently there are four scripts to prepare index of the reference genome and th
 - `bin/index_canFam3_ercc92_ynbA.sh` creates index of (i) dog canFam3 genome, (ii) ERCCC92 spike-ins, and (iii) ynbA spike-in, at `src/ebwt/canFam3_ercc92_ynbA/ref`.
 - `bin/index_susScr3_ercc92_ynbA.sh` creates index of (i) pig susScr3 genome, (ii) ERCCC92 spike-ins, and (iii) ynbA spike-in, at `src/ebwt/susScr3_ercc92_ynbA/ref`.
 
-### Index of reference transcriptome
+#### Index of reference transcriptome
 
 Currently there are three scripts to prepare index of the reference transcriptome. It requires two options, (i) genome version, and (ii) genome+spike-in index; for example `bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_13369`.
 
@@ -60,7 +82,7 @@ Currently there are three scripts to prepare index of the reference transcriptom
 
 While update of the genome sequence is rarely, the reference transcriptome updates very frequently, twice a year as usual.
 
-### Index of PhyX
+#### Index of PhyX
 
 - `bin/index_phyX.sh` creates index at `src/ebwt/phyX/ref`
 
