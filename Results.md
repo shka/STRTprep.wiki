@@ -2,6 +2,7 @@
 
 1. [[Quality check|Results#quality-check]]
 2. [[Differential expression tests|Results#differential-expression-tests]]
+3. [[For Genome Browsers|Results#for-genome-browsers]] to understand the results
 
 ## Quality check
 
@@ -11,9 +12,9 @@ The former table is the statistical report about the qualities by samples on the
 
 The two figures are for overview of differential expression in all the qualified samples. According to the results, you can find (i) major variation in your samples, (ii) library bias, (iii) sample batch bias, (iv) outlier samples in the expression profile, due to sampling/experimental errors in the sample preparation steps (rather than technical errors during STRT library preparation/sequencing), and so on. You can design the studies again by re-editing of `src/samples.csv` based on this figure.
 
-### `out/byGene/samples_all.csv`; quality check report, all samples
+### `out/byGene/samples_all.csv`
 
-(ver.2; [sample](https://ki.box.com/s/n4mzmudawbp0271z8c4duclusljbqubc))
+This table is a quality check report for all samples. The following is the table legend.
 
 - Columns `LIBRARY`, `WELL`, and `NAME`: Library name, well name and sample name, which were given by `src/samples.csv`.
 - `QUALIFIED_READS`: Read count just before the redundant-read exclusion
@@ -36,21 +37,21 @@ The two figures are for overview of differential expression in all the qualified
 
 The outlier wells are not used for further statistics, for example differential expression tests, because it suspects any experimental errors. You can find the distribution and the outliers by figures `out/byGene/fig_outliers_*.pdf` (samples [1](https://ki.box.com/s/cx99ft9dof67o6u4sfui4mv4vs5v8y76), [2](https://ki.box.com/s/td2nyyy006ay63tdc018abj5c6re9oxb), [3](https://ki.box.com/s/z9x4elckio8kmhrgvsv9jdelkip4jggo), and [4](https://ki.box.com/s/gmw5b50z39f2rens1it103mcyje2klws)).
 
-### `out/byGene/samples.xls`; quality check report, qualified samples only
+### `out/byGene/samples.xls`
 
-(ver.2; [sample](https://ki.box.com/s/barzu1mnjxftzoj69cuxtkffx5al2okg))
+This is also quality check report, but it contains only the qualified samples in `out/byGene/samples_all.xls` - all samples must be that (i) `NAME` is not `NA`, and (ii) all '*.OUTLIER' values are FALSE.
 
-This file contains only the qualified samples in `out/byGene/samples_all.xls` - all samples must be that (i) `NAME` is not `NA`, and (ii) all '*.OUTLIER' values are FALSE.
+### `out/byGene/plugin_heatmap_global.pdf`
 
-### `out/byGene/fig_heatmap_global.pdf`; heatmap and clustering of fluctuated gene expression in the qualified samples
+This is heatmap and clustering of fluctuated gene expression in the qualified samples. The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
 
-(ver.2; [sample](https://ki.box.com/s/ms1zvx614lf4vzxmydlnt5dw57k6u8uv))
+> The figure file name might be `out/byGene/fig_heatmap_global.pdf` if processed by version 2-beta.
 
-The pipeline selects fluctuated genes automatically by significance of coefficient of variance between the qualified samples; the significance is estimated by comparison with the expected technical variation in the spike-in RNAs.
+### `out/byGene/plugin_pca_global.pdf`
 
-### `out/byGene/fig_pca.pdf`; PCA plot in the qualified samples with the fluctuated gene expression
+This is PCA plot in the qualified samples with the fluctuated gene expression.
 
-(ver.2; [sample](https://ki.box.com/s/o7z8r2nh8ic32eg8yannyi65do8fqikf))
+> The figure file name might be `out/byGene/fig_pca.pdf` if processed by version 2-beta.
 
 ## Differential expression tests
 
@@ -60,19 +61,41 @@ The table `out/byGene/diffexp.xls` (or `out/byGene/diffexp.csv`, which is identi
 2. You can find the normalized expression levels in your genes of interest, and draw the figure by any your favorite tool, for example R or Microsoft Excel.
 3. You can apply the other statistics using the other third-party tools with the raw read counts or the normalized expression levels (and we are grateful if you could provide the analysis code!).
 
-Also, there are several heatmaps `out/byGene/fig_heatmap_diffexp*.pdf` automatically (where `*` is the test number given in `src/samples.csv`) if there are significantly regulated genes. The pipeline selects significantly regulated genes automatically by both of `qvalue` and `fluctuation` thresholds given in `conf.yaml`.
+Also, there are several heatmaps `out/byGene/plugin_heatmap_*.pdf` automatically (where `*` is the test number given in `src/samples.csv`) if there are significantly regulated genes. The pipeline selects significantly regulated genes automatically by both of `qvalue` and `fluctuation` thresholds given in `conf.yaml`.
 
-### `out/byGene/diffexp.xls`; expression levels and the differential expression in the qualified samples
+> The figure file name might be `out/byGene/fig_heatmap_diffexp*.pdf` if processed by version 2-beta.
 
-(ver.2; [sample](https://ki.box.com/s/tm84ny7o81hn30ned49ohq29847epxyj))
+### `out/byGene/diffexp.xls`
+
+This is very big table containing expression levels and statistical results of the differential expression in the qualified samples.
 
 - Column `Gene`: Gene name
 - `fluctuation.global`: Adjusted p-value of relative fluctuation between the non-outlier wells
-- `Score.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
+- `fluctuationScore.global`: Statistical score of the relative fluctuation
+- `diffexpScore.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
 - `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
 - `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
 - `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
+- `fluctuationScore.n` (n=0, 1, ...): Statistical score of the relative fluctuation in comparison n
 - `N|*library.well*|*name*`: Normalized expression level
 - `R|*library.well*|*name*`: Raw read count
 
+> No `fluctuationScore.*` columns, and `Score.n` instead of `diffexpScore.n`, if processed by version 2-beta.
+
 > [AutoFilter](https://support.office.com/en-ca/article/Quick-start-Filter-data-by-using-an-AutoFilter-08647e19-11d1-42f6-b376-27b932e186e0?ui=en-US&rs=en-CA&ad=CA) by Microsoft Excel is very useful to select the significantly fluctuated genes. After the filtering, copy the gene names, then paste them into your favorite analysis tools!
+
+## For Genome Browsers
+
+Files in a folder `out/web` are appendix for understanding of the results on Genome Browsers; for example, you can [upload to UCSC Genome Browser](http://genome-euro.ucsc.edu/FAQ/FAQcustom.html#custom1).
+
+### `out/web/regions_byGene.bed.gz`
+
+The bands in this track are 5'-UTR of protein coding genes, or the proximal (500 nt) upstream. Aligned reads within the bands were used for the `byGene` analysis.
+
+### `out/web/regions_byTFE.bed.gz`
+
+`[V3 early access]` The bands in this track are putative first exon according to assembling of STRT reads. Thick position in each band represents most frequent site of 5'-end of STRT reads, which would be major transcription start site. Aligned reads within the bands were used for the `byTFE` analysis.
+
+### `out/web/*_transcripts.gff.gz`
+
+`[V3 early access]` These tracks are the putative transcripts by assembling of STRT reads.
