@@ -30,7 +30,7 @@ rake gene > gene.log 2>&1
 # DONE! Enjoy more further analysis!
 ```
 
-> The current version is 2, but there is the version 3 beta (branch `v3dev`); the version 3 will contain TFE-based quantification to analyze novel genes/start-sites including long-noncoding RNAs. 
+> The current version is 2, but there is version 3 beta (branch `v3dev`); the version 3 will provide TFE-based quantification to analyze novel genes/start-sites including long-noncoding RNAs. 
 
 ## Contents
 
