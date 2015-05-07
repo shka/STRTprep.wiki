@@ -30,7 +30,7 @@ EOF
 ```
 - Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
 ```bash
-sbatch -A bXXXXXXX -t 24:00:00 -p core -n 1 <<EOF
+sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 rake gene
