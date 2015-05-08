@@ -101,11 +101,13 @@ This is information about your libraries, written by [YAML](http://www.yaml.org/
 - `PHYX` (line 7): PhyX index; you need to specify if you need to exclude phyX sequences from the raw sequences.
 - `GENOMESPIKERIBO` (line 8): Genome index
 - `TRANSCRIPT` (line 9): Transcriptome index
-- `FLUCTUATION` (line 10): Fluctuation p-value threshold for heatmaps
-- `DIFFEXP` (line 11): Differential expression q-value threshold for heatmaps
+- `FLUCTUATION` (line 10): Fluctuation p-value threshold for plugins
+- `DIFFEXP` (line 11): Differential expression q-value threshold for plugins
 - `TEST1` (line 13): `TEST1` itself is name of the first library; you can give any name as you want.
 - Line 16 & 17 after `FASTQS`: Raw sequences (fastq format) for the first library; you must give at least one, and you can give more sequences.
 - Line 18-22, 23-27, and 28-32: Configurations of the second to fourth libraries; you must give at least one, and you can give more libraries.
+
+> `[v3dev f5dfbf3]` Differential expression p-value thresholding for plugins when you give `DIFFEXPTYPE: p`; it's good for a few biological replicates even if many technical replicates
 
 ### `src/samples.csv`; sample information and study design
 
