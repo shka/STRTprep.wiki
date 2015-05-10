@@ -127,4 +127,6 @@ This is sample information and the study design, written by [CSV](https://tools.
 
 > `FORCE_APPROVAL` (v3; optional): If TRUE as for inter-library control samples etc., we can ignore the automatic outlier check for the samples.
 
+> `CLASS.n`, and `BLOCK.n` for design of the differential expression tests are used by SAMstrt [[Katayama et al. 2013](http://www.ncbi.nlm.nih.gov/pubmed/?term=23995393)]. See also SAMseq [[Li and Tibshirani 2013](http://www.ncbi.nlm.nih.gov/pubmed?term=22127579) and the manual in the [official web page](http://statweb.stanford.edu/~tibs/SAM/)] to understand the statistical background and the usage.
+
 The `src/samples.csv` file can contain any other columns about the sample/layout information.
