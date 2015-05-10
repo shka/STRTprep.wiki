@@ -86,7 +86,7 @@ This is very big table containing expression levels and statistical results of t
 
 > No `fluctuationScore.*` columns, and `Score.n` instead of `diffexpScore.n`, if processed by version 2-beta.
 
-> `diffexpScore.n`, `pvalue.n` and `qvalue.n` are by SAMstrt [[Katayama et al. 2013](http://www.ncbi.nlm.nih.gov/pubmed/?term=23995393)]. The `diffexpScore.n` is `Score(d)`. See also SAMseq [[Li and Tibshirani 2013](http://www.ncbi.nlm.nih.gov/pubmed?term=22127579)] to understand the statistical background.
+> `diffexpScore.n`, `pvalue.n` and `qvalue.n` are by SAMstrt [[Katayama et al. 2013](http://www.ncbi.nlm.nih.gov/pubmed/?term=23995393)]. The `diffexpScore.n` is `Score(d)`. See also SAMseq [[Li and Tibshirani 2013](http://www.ncbi.nlm.nih.gov/pubmed?term=22127579) and the manual in the [official web page](http://statweb.stanford.edu/~tibs/SAM/)] to understand the statistical background and the outputs.
 
 > [AutoFilter](https://support.office.com/en-ca/article/Quick-start-Filter-data-by-using-an-AutoFilter-08647e19-11d1-42f6-b376-27b932e186e0?ui=en-US&rs=en-CA&ad=CA) by Microsoft Excel is very useful to select the significantly fluctuated genes. After the filtering, copy the gene names, then paste them into your favorite analysis tools!
 
