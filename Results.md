@@ -74,13 +74,13 @@ Also, there are several heatmaps `out/byGene/plugin_heatmap_*.pdf` automatically
 This is very big table containing expression levels and statistical results of the differential expression in the qualified samples.
 
 - Column `Gene`: Gene name
-- `fluctuation.global`: Adjusted p-value of relative fluctuation between the non-outlier wells
-- `fluctuationScore.global`: Statistical score of the relative fluctuation
+- `fluctuationScore.global`: Statistical score in degree of variation of the normalized expression levels between the qualified wells towards expected technical noise levels
+- `fluctuation.global`: Adjusted p-value of the degree of variation between the qualified wells
 - `diffexpScore.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
 - `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
 - `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
-- `fluctuation.n` (n=0, 1, ...): Adjusted p-value of relative fluctuation in comparison n
-- `fluctuationScore.n` (n=0, 1, ...): Statistical score of the relative fluctuation in comparison n
+- `fluctuationScore.n` (n=0, 1, ...): Statistical score in degree of variation of the normalized expression levels between targets of the comparison n towards expected technical noise levels
+- `fluctuation.n` (n=0, 1, ...): Adjusted p-value of the degree of variation between the targets of the comparison n
 - `N|*library.well*|*name*`: Normalized expression level
 - `R|*library.well*|*name*`: Raw read count
 
