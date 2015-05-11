@@ -15,6 +15,9 @@ bin/install.sh
 bin/index_hg19_ercc92_ynbA_u13369.sh
 bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
 ```
+
+> `[v3dev]` When you try to use new features, create your project folder by `git clone -b v3dev https://github.com/shka/STRTprep.git`. But it might contain bugs, and will update frequently.
+
 - [[Step 2|Protocol#configuration]]: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls` (see a [[section|Results#quality-check]] in "Interpretation of the results")
 ```bash
@@ -30,6 +33,8 @@ rake gene > gene.log 2>&1
 > You can download sample raw sequences from https://ki.box.com/s/13lyx34ubuwuuvlh2k0bc54h72qy3313 ; however, the sample data are quite small, and do not link with `src/samples.csv`.
 
 > See also a typical protocol [[on UPPMAX|UPPMAX#protocol]], when you run it on a typical PC-cluster system.
+
+> `[v3dev]` When you try  TFE-based analysis, run `rake tfe > tfe.log 2>&1` as Step 5.
 
 ## Pipeline setup
 
