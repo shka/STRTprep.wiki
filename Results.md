@@ -82,7 +82,7 @@ This is very big table containing expression levels and statistical results of t
 - `fluctuationScore.n` (n=0, 1, ...): Statistical score in degree of variation of the normalized expression levels between targets of the comparison n towards expected technical noise levels
 - `fluctuation.n` (n=0, 1, ...): Adjusted p-value of the degree of variation between the targets of the comparison n
 - `N|*library.well*|*name*`: Spike-in based normalized expression level
-- `R|*library.well*|*name*`: Raw aligned read count within 5'-UTR of the gene, or the proximal (500 nt) upstream. You can find the regions [[by Genome Browsers|Results#for-genome-browsers]] with file `out/web/regions_byGene.bed.gz`.
+- `R|*library.well*|*name*`: Raw aligned read count within 5'-UTR of the gene, or the proximal (500 nt) upstream; such transcripts starting these regions would be intact mRNAs as template for translation into proteins. You can find the regions [[by Genome Browsers|Results#for-genome-browsers]] with file `out/web/regions_byGene.bed.gz`.
 
 > No `fluctuationScore.*` columns, and `Score.n` instead of `diffexpScore.n`, if processed by version 2-beta.
 
