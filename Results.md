@@ -77,8 +77,8 @@ This is very big table containing expression levels and statistical results of t
 - `fluctuationScore.global`: Statistical score in degree of variation of the normalized expression levels between the qualified wells towards expected technical noise levels
 - `fluctuation.global`: Adjusted p-value of the degree of variation between the qualified wells
 - `diffexpScore.n` (n=0, 1, ...): Statistical score of differential expression in comparison n; n is the test number given in `src/samples.csv`; positive `Score` in two class comparison is up-regulation in the class 2 samples than the class 1, and negative is down-regulation; in case of multiclass comparison, `Score` is all positive.
-- `pvalue.n` (n=0, 1, ...): Adjusted p-value of differential expression in comparison n
-- `qvalue.n` (n=0, 1, ...): Q-value of differential expression in comparison n
+- `pvalue.n` (n=0, 1, ...): P-value of differential expression in comparison n
+- `qvalue.n` (n=0, 1, ...): Q-value (a.k.a. FDR) of differential expression in comparison n
 - `fluctuationScore.n` (n=0, 1, ...): Statistical score in degree of variation of the normalized expression levels between targets of the comparison n towards expected technical noise levels
 - `fluctuation.n` (n=0, 1, ...): Adjusted p-value of the degree of variation between the targets of the comparison n
 - `N|*library.well*|*name*`: Normalized expression level
