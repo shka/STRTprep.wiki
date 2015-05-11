@@ -34,7 +34,7 @@ rake gene > gene.log 2>&1
 
 > See also a typical protocol [[on UPPMAX|UPPMAX#protocol]], when you run it on a typical PC-cluster system.
 
-> `[v3dev]` When you try  TFE-based analysis, run `rake tfe > tfe.log 2>&1` as Step 5.
+> `[v3dev]` When you try  TFE-based analysis, run `rake > tfe.log 2>&1` as Step 5.
 
 ## Pipeline setup
 
