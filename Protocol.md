@@ -127,10 +127,9 @@ This is sample information and the study design, written by [CSV](https://tools.
 - `NAME`: Sample name; "NA" in case of empty or ignore; " " (space) characters at the end of the name values are prohibited.
 - `CLASS.n` (n=0, 1, ...; optional): Sample class number for differential expression test; 1 or 2 for two class comparison; 1, 2, 3, … for multiclass comparison; "NA" in case of empty or ignore
 - `BLOCK.n` (n=0, 1, ...; optional): Permutation block number for the differential expression test; 1, 2, … ; identical number is assigned to a pair for the paired comparison, to a same gender, and/or to a library for canceling of library bias, for example; "NA" in case of empty or ignore
+- `FORCE_APPROVAL` (optional): If TRUE as for inter-library control samples etc., we can ignore the automatic outlier check for the samples.
 
 > `CLASS.TFE` (v3; optional): Sample class name for transcript assembly and TFE definition; "NA" in case of empty or ignore.
-
-> `FORCE_APPROVAL` (v3; optional): If TRUE as for inter-library control samples etc., we can ignore the automatic outlier check for the samples.
 
 > `CLASS.n`, and `BLOCK.n` for design of the differential expression tests are used by SAMstrt [[Katayama et al. 2013](http://www.ncbi.nlm.nih.gov/pubmed/?term=23995393)]. See also SAMseq [[Li and Tibshirani 2013](http://www.ncbi.nlm.nih.gov/pubmed?term=22127579) and the manual in the [official web page](http://statweb.stanford.edu/~tibs/SAM/)] to understand the statistical background and the usage.
 
