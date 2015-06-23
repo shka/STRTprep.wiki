@@ -76,6 +76,7 @@ Currently there are four scripts to prepare index of the reference genome and th
 - `bin/index_mm9_ercc92_ynbA_bk000964.sh` creates index of (i) mouse mm9 genome, (ii) ERCCC92 spike-ins, (iii) ynbA spike-in, and (iv) BK000964 mouse ribosomal DNA complete repeating unit, at `src/ebwt/mm9_ercc92_ynbA_bk000964/ref`.
 - `bin/index_canFam3_ercc92_ynbA.sh` creates index of (i) dog canFam3 genome, (ii) ERCCC92 spike-ins, and (iii) ynbA spike-in, at `src/ebwt/canFam3_ercc92_ynbA/ref`.
 - `bin/index_susScr3_ercc92_ynbA.sh` creates index of (i) pig susScr3 genome, (ii) ERCCC92 spike-ins, and (iii) ynbA spike-in, at `src/ebwt/susScr3_ercc92_ynbA/ref`.
+- `[v3dev 12c1b34f30]` `bin/index_danRer7_ercc92_ynbA.sh` creates index of (i) zebrafish danRer7 genome, (ii) ERCCC92 spike-ins, and (iii) ynbA spike-in, at `src/ebwt/danRer7_ercc92_ynbA/ref`.
 
 #### Index of reference transcriptome
 
