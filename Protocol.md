@@ -13,7 +13,7 @@ cd STRTprep2.test
 bin/install.sh
 . bin/setup.sh
 bin/index_hg19_ercc92_ynbA_u13369.sh
-bin/index_refGene.sh hg19 src/ebwt/hg19_ercc_ynbA_u13369/ref
+bin/index_refGene.sh hg19 src/ebwt/hg19_ercc92_ynbA_u13369/ref
 ```
 
 > `[v3dev]` When you try to use new features, create your project folder by `git clone -b v3dev https://github.com/shka/STRTprep.git`. But it might contain bugs, and will update frequently.
