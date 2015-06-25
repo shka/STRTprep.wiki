@@ -37,7 +37,7 @@ rake gene
 EOF
 ```
 
-- [v3dev] Step 5: Add "CLASS.TFE" columns into `src/samples.csv` table, run differential expression tests, based on transcription-start-regions, then check `out/byTFE/diffexp.xls` and analyze more further!
+- `[v3dev]` Step 5: Add "CLASS.TFE" columns into `src/samples.csv` table, run differential expression tests, based on transcription-start-regions, then check `out/byTFE/diffexp.xls` and analyze more further!
 
 ```bash
 sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
