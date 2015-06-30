@@ -98,8 +98,6 @@ There are two configuration files in your STRTprep project folder, (i) `conf.yam
 
 ### `conf.yaml`; STRT library information
 
-https://github.com/shka/STRTprep/blob/2.0.0/conf.yaml
-
 This is information about your libraries, written by [YAML](http://www.yaml.org/start.html) format. You can edit it by any text editor.
 
 - Keys `UMI`, `BARCODE`, `GAP`, `CDNA` (lines 2-5): Lengths of UMI, barcode, gap and cDNA in each STRT read.
@@ -116,8 +114,6 @@ This is information about your libraries, written by [YAML](http://www.yaml.org/
 > `[v3dev f5dfbf3]` Differential expression p-value thresholding for plugins when you give `DIFFEXPTYPE: p`; it's good for a few biological replicates even if many technical replicates
 
 ### `src/samples.csv`; sample information and study design
-
-https://github.com/shka/STRTprep/blob/2.0.0/src/samples.csv
 
 This is sample information and the study design, written by [CSV](https://tools.ietf.org/html/rfc4180) format. You can edit it by various spreadsheet editor, for example Microsoft Excel.
 
