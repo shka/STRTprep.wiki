@@ -18,3 +18,5 @@ rake gene > gene.log 2>&1
 
 - [Documents for the version 2](https://github.com/shka/STRTprep/blob/master/doc/contents.md) - stable
 - [Documents for the version 3](https://github.com/shka/STRTprep/blob/v3dev/doc/contents.md) - frequent updates; click "History" in the documents, then you can find difference between the previous updates.
+
+- [Supplementary / FAQ]
