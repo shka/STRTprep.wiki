@@ -47,7 +47,7 @@ rake
 EOF
 ```
 
-- Tips: If the job will finish within one hour (ex. addition of one differential expression test, update of plugins without new differential expression tests, and so on), you can use 'devel' queue instead of `node`, which can run a job up to one hour for development/test purpose. For example, 
+- Tips: If the job will finish within one hour (ex. addition of one differential expression test, update of plugins without new differential expression tests, and so on), you can use `devel` queue instead of `node`, which can run a job up to one hour for development/test purpose. For example, 
 
 ```bash
 sbatch -A bXXXXXXX -t 1:00:00 -p devel -n 16 <<EOF
