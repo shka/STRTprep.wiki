@@ -10,7 +10,7 @@ bin/install_uppmax.sh
 
 ## Protocol
 
-- Step 1: (Copy pre-build indexes, or) build indexes of reference genome and transcriptome, like as
+- Step 1: (Copy pre-build indexes, or) build indexes of reference genome and transcriptome, like as below. See also [a help document](https://github.com/shka/STRTprep/blob/v3dev/doc/protocol.md#preparation-of-indexes).
 ```bash
 sbatch -A bXXXXXXX -t 12:00:00 -p core -n 1 <<EOF
 #!/usr/bin/env bash
