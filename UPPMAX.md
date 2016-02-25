@@ -28,7 +28,7 @@ EOF
 sbatch -A b2014069 -t 06:30:00 -p core -n 1 <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=1 rake tmp/step2b.trace
+PROCS=16 rake tmp/step2b.trace
 EOF
 sbatch -A b2014069 -t 01:30:00 -p node -n 16 -d afterok:X <<EOF ## (ii)
 #!/usr/bin/env bash
