@@ -21,13 +21,22 @@ EOF
 ```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
+    - Time of job allocation for (i; 6.5 hours) is an example for a project with three HiSeq lanes for one library. Change in case of larger project; approximately 125 min * lanes
+    - Please put job number of (i) into `X` at (ii); then the latter job will run if the former job succeeded.
+    - Time of job allocation for (ii; 1.5 hour) is an example for a project with three HiSeq lanes for one library. Change in case of larger project; approximately 30 min * lanes
 ```bash
-sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
+sbatch -A b2014069 -t 06:30:00 -p core -n 1 <<EOF ## (i)
+#!/usr/bin/env bash
+. bin/setup_uppmax.sh
+PROCS=1 rake tmp/step2b.trace
+EOF
+sbatch -A b2014069 -t 01:30:00 -p node -n 16 -d afterok:X <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 rake -m -j 16 qc
 EOF
 ```
+
 - Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
 ```bash
 sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
