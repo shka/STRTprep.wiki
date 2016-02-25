@@ -38,38 +38,24 @@ EOF
 ```
 
 - Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
+    - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
+    - Please extend number of CPU allocation (one) when you met memory overflow
 ```bash
-sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
+sbatch -A b2014069 -t 1:00:00 -p devcore -n 1 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-rake gene
+PROCS=16 rake gene
 EOF
 ```
 
 - `[v3dev]` Step 5: Add "CLASS.TFE" column for classification of samples into `src/samples.csv` table, run differential expression tests, based on transcription-start-regions, then check `out/byTFE/diffexp.xls` and analyze more further!
 
 ```bash
-sbatch -A bXXXXXXX -t 24:00:00 -p node -n 16 <<EOF
+sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-rake
+rake -m -j 16
 EOF
-```
-
-- Tips 1: If the job will finish within one hour but require much memory (ex. addition of one differential expression test), , you can use `devel` queue instead of `node`, which can run a job up to one hour for development/test purpose. For example, 
-
-```bash
-sbatch -A bXXXXXXX -t 1:00:00 -p devel -n 16 <<EOF
-#!/usr/bin/env bash
-. bin/setup_uppmax.sh
-rake gene
-EOF
-```
-
-- Tips 2: If the job will finish soon and require only a few memory (ex. update of plugins without new differential expression tests), you don't need submit as a job - you can run it directly as follows.
-
-```
-. bin/setup_uppmax.sh; rake gene
 ```
 
 
