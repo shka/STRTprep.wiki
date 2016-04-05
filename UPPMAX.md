@@ -21,20 +21,24 @@ EOF
 ```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
-    - Time of job allocation for (i; 12.5 hours) is an example for a project with three HiSeq lanes for one library. Change in case of larger project; approximately 250 min * lanes
-    - Please put job number of (i) into `X` at (ii); then the latter job will run if the former job succeeded.
-    - Time of job allocation for (ii; 3 hour) is an example for a project with three HiSeq lanes for one library. Change in case of larger project; approximately 75 min * lanes
+    - `N` at (i) should be equal to total lanes of sequences but the maximum is 16.
+    - Please put job number of (i) into `Xi` at (ii), and of (ii) into `Xii` at (iii); then the latter jobs will run if the former jobs succeeded.
     - ... Please contact when you process multiple libraries urgently - there is a method to run the pipeline more faster.
 ```bash
-sbatch -A b2014069 -t 12:30:00 -p core -n 1 <<EOF ## (i)
+sbatch -A b2014069 -t 24:00:00 -p core -n N <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake tmp/step2b.trace
+PROCS=16 rake -m -j N qc1
 EOF
-sbatch -A b2014069 -t 03:00:00 -p node -n 16 -d afterok:X <<EOF ## (ii)
+sbatch -A b2014069 -t 24:00:00 -p core -n 2 -d afterok:Xi <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-rake -m -j 16 qc
+PROCS=16 rake qc2
+EOF
+sbatch -A b2014069 -t 24:00:00 -p core -n 16 -d afterok:Xii <<EOF ## (iii)
+#!/usr/bin/env bash
+. bin/setup_uppmax.sh
+PROCS=16 rake -m -j 16 qc
 EOF
 ```
 
