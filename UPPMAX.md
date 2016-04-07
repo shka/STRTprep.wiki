@@ -2,7 +2,7 @@
 
 - by UPPMAX
     - [Introduction to Bioinformatics](http://www.uppmax.uu.se/system/files/Introduction_to_Bioinformatics_1.pdf)
-        - ... but "Getting a node of your own" section does not work out of the course.
+        - ... but "Getting a node of your own" section does not work in a free study period.
     - [Linux introduction (screencast)](https://www.uppmax.uu.se/linux-introduction-screencast)
 
 
