@@ -1,4 +1,11 @@
-# Run on UPPMAX
+# Tutorials
+
+- by UPPMAX
+    - [Introduction to Bioinformatics](http://www.uppmax.uu.se/system/files/Introduction_to_Bioinformatics_1.pdf)
+    - [Linux introduction (screencast)](https://www.uppmax.uu.se/linux-introduction-screencast)
+
+
+# How to run the pipeline on UPPMAX?
 
 ## Installation
 
