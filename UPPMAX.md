@@ -43,31 +43,48 @@ sbatch -A b2014069 -t 24:00:00 -p core -n 2 -d afterok:Xi <<EOF ## (ii)
 . bin/setup_uppmax.sh
 PROCS=16 rake -m -j 2 qc3
 EOF
-sbatch -A b2014069 -t 24:00:00 -p core -n 16 -d afterok:Xii <<EOF ## (iii)
+sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Xii <<EOF ## (iii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 PROCS=16 rake -m -j 16 qc
 EOF
 ```
 
-- Step 4: Run differential expression tests as follows, then check `out/byGene/diffexp.xls` and analyze more further!
+- Step 4: Run differential expression tests and the down-stream analysis by plugins (for gene-based quantification) as follows.
     - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
     - Please extend number of CPU allocation (one) when you met memory overflow
 ```bash
 sbatch -A b2014069 -t 1:00:00 -p devcore -n 1 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake gene
+PROCS=16 rake plugins_gene
 EOF
 ```
 
 - `[v3dev]` Step 5: Add "CLASS.TFE" column for classification of samples into `src/samples.csv` table, run differential expression tests, based on transcription-start-regions, then check `out/byTFE/diffexp.xls` and analyze more further!
+    - `Yi` at (ii) is a job ID of (i).
 
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
+sbatch -A b2014069 -t 24:00:00 -p core -n 8 <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-rake -m -j 16
+PROCS=16 rake tfe1
+EOF
+sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Yi <<EOF ## (ii)
+#!/usr/bin/env bash
+. bin/setup_uppmax.sh
+PROCS=16 rake -m -j 16 tfe2
+EOF
+```
+
+- Step 6: Run differential expression tests and the down-stream analysis by plugins for TFE-based quantification as follows.
+    - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
+    - Please extend number of CPU allocation (one) when you met memory overflow
+```bash
+sbatch -A b2014069 -t 1:00:00 -p devcore -n 1 <<EOF
+#!/usr/bin/env bash
+. bin/setup_uppmax.sh
+PROCS=16 rake plugins_tfe
 EOF
 ```
 
