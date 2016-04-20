@@ -36,7 +36,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p core -n N <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j N qc1 qc2
+PROCS=16 rake -m -j \`gnproc\` qc1 qc2
 EOF
 sbatch -A b2014069 -t 24:00:00 -p core -n 2 -d afterok:Xi <<EOF ## (ii)
 #!/usr/bin/env bash
@@ -46,7 +46,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Xii <<EOF ## (iii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j 16 qc
+PROCS=16 rake -m -j \`gnproc\` qc
 EOF
 ```
 
@@ -73,7 +73,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Yi <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j 16 tfe
+PROCS=16 rake -m -j \`gnproc\` tfe
 EOF
 ```
 
