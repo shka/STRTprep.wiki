@@ -50,6 +50,20 @@ PROCS=16 rake -m -j \`gnproc\` qc
 EOF
 ```
 
+- NOTE:
+    - `qc3` is frequently terminated by a memory overflow. In this case, check `tmp/step2c/logs/tophat.log`. If the log was terminated at "`Reporting output tracks`", then you can restart the qc tasks as below.
+
+```
+sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
+#!/usr/bin/env bash
+. bin/setup_uppmax.sh
+tophat -R tmp/step2c
+PROCS=16 rake -m -j \`gnproc\` qc
+EOF
+``` 
+
+> TopHat2 requires bigger memory only in a few minutes at the end of run. And we cannot estimate size of the required memory; it depends on the library. However, we can easily waste the assigned calculation time, if we occupied many cores for all runtime of TopHat2 (task qc3).
+
 - Step 4: Run differential expression tests and the down-stream analysis by plugins (for gene-based quantification) as follows.
     - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
     - Please extend number of CPU allocation (one) when you met memory overflow
