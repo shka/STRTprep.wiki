@@ -53,7 +53,7 @@ EOF
 - NOTE:
     - `qc3` is frequently terminated by a memory overflow. In this case, check `tmp/step2c/logs/tophat.log`. If the log was terminated at "`Reporting output tracks`", then you can restart the qc tasks as below.
 
-```
+```bash
 sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
