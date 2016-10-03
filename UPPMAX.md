@@ -36,7 +36,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p core -n N <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \`gnproc\` qc1 qc2
+PROCS=16 rake -m -j \$SLURM_NTASKS qc1 qc2
 EOF
 sbatch -A b2014069 -t 24:00:00 -p core -n 2 -d afterok:Xi <<EOF ## (ii)
 #!/usr/bin/env bash
@@ -46,7 +46,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Xii <<EOF ## (iii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \`gnproc\` qc
+PROCS=16 rake -m -j \$SLURM_NTASKS qc
 EOF
 ```
 
@@ -58,7 +58,7 @@ sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 tophat -R tmp/step2c
-PROCS=16 rake -m -j \`gnproc\` qc
+PROCS=16 rake -m -j \$SLURM_NTASKS qc
 EOF
 ``` 
 
@@ -87,7 +87,7 @@ EOF
 sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Yi <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \`gnproc\` tfe
+PROCS=16 rake -m -j \$SLURM_NTASKS tfe
 EOF
 ```
 
