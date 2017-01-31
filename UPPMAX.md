@@ -51,14 +51,13 @@ EOF
 ```
 
 - NOTE:
-    - `qc3` is frequently terminated by a memory overflow. In this case, check `tmp/step2c/logs/tophat.log`. If the log was terminated at "`Reporting output tracks`", then you can restart the qc tasks as below.
+    - `qc3` is frequently terminated by a memory overflow or time out; you can check it by `tmp/step2c/logs/tophat.log`. If TopHat was terminated, then you can recover it; then you can restart from the step 3 above.
 
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p node -n 16 <<EOF
+sbatch -A b2014069 -t 48:00:00 -p node -n 2 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 tophat -R tmp/step2c
-PROCS=16 rake -m -j \$SLURM_NTASKS qc
 EOF
 ``` 
 
