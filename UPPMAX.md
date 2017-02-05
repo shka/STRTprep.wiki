@@ -54,7 +54,7 @@ EOF
     - `qc3` is frequently terminated by a memory overflow or time out; you can check it by `tmp/step2c/logs/tophat.log`. If TopHat was terminated, you can recover it as follow; you should give more nodes in case of memory overflow, and you should give more longer time for this job in case of time out. After this recovery step, you can restart from the step 3 above.
 
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p node -n 2 <<EOF
+sbatch -A b2014069 -t 24:00:00 -p core -n 2 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 tophat -R tmp/step2c
