@@ -16,8 +16,8 @@ There are multiple package installation issues on 2017-11-02. Please change the 
      samples <- helper$samples
 
 * References
-** https://github.com/stevengj/nlopt/issues/119
-** https://github.com/ganesh-krishnan/nloptr/commit/3b2e7aab2c9efca558158b152a2eb128b08b2e65
-** https://github.com/renozao/NMF/issues/34
+    * https://github.com/stevengj/nlopt/issues/119
+    * https://github.com/ganesh-krishnan/nloptr/commit/3b2e7aab2c9efca558158b152a2eb128b08b2e65
+    * https://github.com/renozao/NMF/issues/34
 
 
