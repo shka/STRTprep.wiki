@@ -20,7 +20,7 @@ bin/install_uppmax.sh
 
 - Step 1: (Copy pre-build indexes, or) build indexes of reference genome and transcriptome, like as below. See also [a help document](https://github.com/shka/STRTprep/blob/v3dev/doc/protocol.md#preparation-of-indexes).
 ```bash
-sbatch -A bXXXXXXX -t 12:00:00 -p core -n 1 <<EOF
+sbatch -A snic2017-7-317 -t 12:00:00 -p core -n 1 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 bin/index_hg19_ercc92_ynbA_u13369.sh
@@ -29,24 +29,24 @@ EOF
 ```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
-    - `N` at (i) should be equal to total lanes of sequences but the maximum is 16.
+    - `N` at (i) should be equal to total lanes of sequences but the maximum is 20.
     - Please put job number of (i) into `Xi` at (ii), and of (ii) into `Xii` at (iii); then the latter jobs will run if the former jobs succeeded.
     - ... Please contact when you process multiple libraries urgently - there is a method to run the pipeline more faster.
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p core -n N <<EOF ## (i)
+sbatch -A snic2017-7-317 -t 24:00:00 -p core -n N <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \$SLURM_NTASKS qc1 qc2
+PROCS=20 rake -m -j \$SLURM_NTASKS qc1 qc2
 EOF
-sbatch -A b2014069 -t 24:00:00 -p core -n 2 -d afterok:Xi <<EOF ## (ii)
+sbatch -A snic2017-7-317 -t 24:00:00 -p core -n 4 -d afterok:Xi <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake qc3
+PROCS=20 rake qc3
 EOF
-sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Xii <<EOF ## (iii)
+sbatch -A snic2017-7-317 -t 24:00:00 -p node -n 10 -d afterok:Xii <<EOF ## (iii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \$SLURM_NTASKS qc
+PROCS=20 rake -m -j \$SLURM_NTASKS qc
 EOF
 ```
 
@@ -54,7 +54,7 @@ EOF
     - `qc3` is frequently terminated by a memory overflow or time out; you can check it by `tmp/step2c/logs/tophat.log`. If TopHat was terminated, you can recover it as follow; you should give more nodes in case of memory overflow, and you should give more longer time for this job in case of time out. After this recovery step, you can restart from the step 3 above.
 
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p core -n 2 <<EOF
+sbatch -A snic2017-7-317 -t 24:00:00 -p core -n 2 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 tophat -R tmp/step2c
@@ -67,10 +67,10 @@ EOF
     - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
     - Please extend number of CPU allocation (one) when you met memory overflow
 ```bash
-sbatch -A b2014069 -t 1:00:00 -p devcore -n 1 <<EOF
+sbatch -A snic2017-7-317 -t 1:00:00 -p devcore -n 1 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake plugins_gene
+PROCS=20 rake plugins_gene
 EOF
 ```
 
@@ -78,15 +78,15 @@ EOF
     - `Yi` at (ii) is a job ID of (i).
 
 ```bash
-sbatch -A b2014069 -t 24:00:00 -p core -n 8 <<EOF ## (i)
+sbatch -A snic2017-7-317 -t 24:00:00 -p core -n 5 <<EOF ## (i)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake tfe1
+PROCS=20 rake tfe1
 EOF
-sbatch -A b2014069 -t 24:00:00 -p node -n 16 -d afterok:Yi <<EOF ## (ii)
+sbatch -A snic2017-7-317 -t 24:00:00 -p node -n 10 -d afterok:Yi <<EOF ## (ii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake -m -j \$SLURM_NTASKS tfe
+PROCS=20 rake -m -j \$SLURM_NTASKS tfe
 EOF
 ```
 
@@ -94,10 +94,10 @@ EOF
     - Please extend time of job allocation (one hour), and change name of queue (`devcore` to `core`), when you met timeout
     - Please extend number of CPU allocation (one) when you met memory overflow
 ```bash
-sbatch -A b2014069 -t 1:00:00 -p devcore -n 1 <<EOF
+sbatch -A snic2017-7-317 -t 1:00:00 -p devcore -n 1 <<EOF
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
-PROCS=16 rake plugins_tfe
+PROCS=20 rake plugins_tfe
 EOF
 ```
 
