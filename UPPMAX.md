@@ -29,7 +29,7 @@ EOF
 ```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
-    - `N` at (i) should be equal to total lanes of sequences but the maximum is 20.
+    - `N` at (i) should be equal to double of total lanes of sequences but the maximum is 20.
     - Please put job number of (i) into `Xi` at (ii), and of (ii) into `Xii` at (iii); then the latter jobs will run if the former jobs succeeded.
     - ... Please contact when you process multiple libraries urgently - there is a method to run the pipeline more faster.
 ```bash
