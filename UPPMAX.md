@@ -29,7 +29,7 @@ EOF
 ```
 - Step 2: Edit `conf.yaml` and `src/samples.csv`
 - Step 3: Run preprocessing and quality-check as follows, then check `out/byGene/samples.xls`
-    - `N` at (i) should be equal to double of total lanes of sequences but the maximum is 20.
+    - `N` at (i) should be equal to triple of total lanes of sequences but the maximum is 20.
     - Please put job number of (i) into `Xi` at (ii), and of (ii) into `Xii` at (iii); then the latter jobs will run if the former jobs succeeded.
     - ... Please contact when you process multiple libraries urgently - there is a method to run the pipeline more faster.
 ```bash
@@ -43,7 +43,7 @@ sbatch -A snic2017-7-317 -t 24:00:00 -p core -n 4 -d afterok:Xi <<EOF ## (ii)
 . bin/setup_uppmax.sh
 PROCS=20 rake qc3
 EOF
-sbatch -A snic2017-7-317 -t 24:00:00 -p node -n 10 -d afterok:Xii <<EOF ## (iii)
+sbatch -A snic2017-7-317 -t 24:00:00 -p node -n 8 -d afterok:Xii <<EOF ## (iii)
 #!/usr/bin/env bash
 . bin/setup_uppmax.sh
 PROCS=20 rake -m -j \$SLURM_NTASKS qc
