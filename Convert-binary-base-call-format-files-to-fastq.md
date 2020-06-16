@@ -1,6 +1,6 @@
 Binary base call format (BCL) files are raw data files by Illumina HiSeq/NextSeq/NovaSeq systems [[link](https://emea.illumina.com/informatics/sequencing-data-analysis/sequence-file-formats.html)]. There are various tools to convert the BCL files to FASTQ files, and there is a service script in STRTprep. The following procedure is for the conversion in detail.
 
-**NOTE:** It will take several hours to convert. If you want to disconnect the terminal during the convert, using a detachable terminal, for example, GNU screen, is highly recommended.
+**NOTE:** It will take several hours to convert. If you want to disconnect the terminal during the convert, using a detachable terminal, for example, [GNU screen](https://github.com/shka/STRTprep/wiki/GNU-screen), is highly recommended.
 
 1. Get the STRTprep (branch `v3dev`) package into a folder; into `STRTprep3.test` in this example. 
 
