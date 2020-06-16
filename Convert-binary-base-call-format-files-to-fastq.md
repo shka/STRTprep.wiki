@@ -33,6 +33,6 @@ sudo apt install openjdk-8-jre-headless
 5. Run the service script for each BCL folder and wait.
 
 ```
-bin/bcl2fastq_nextseq 200302_NS500683_0475_AHFMWFBGXF
+bin/bcl2fastq_nextseq.sh 200302_NS500683_0475_AHFMWFBGXF
 ```
 
