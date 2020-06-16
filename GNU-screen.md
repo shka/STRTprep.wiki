@@ -12,8 +12,6 @@ screen
 screen -r
 ```
 
-... See also [a tutorial](https://www.linux.com/training-tutorials/taking-command-terminal-gnu-screen/) to learn more functions of GNU screen.
-
 4. Repeat 2 and 3 (until the system reboots or exiting from the detachable terminal).
 
 **NOTE:** If you prefer to use emacs, you should put `.screenrc` file at your home directory with the text below. Then `Ctrl-a` above switches to `Ctrl-z`
@@ -22,4 +20,4 @@ screen -r
 escape ^z^z
 ```
 
-... 
+... See also [a tutorial](https://www.linux.com/training-tutorials/taking-command-terminal-gnu-screen/) to learn more functions of GNU screen.
