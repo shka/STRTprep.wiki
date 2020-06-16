@@ -30,7 +30,7 @@ sudo apt-get update
 sudo apt install openjdk-8-jre-headless
 ```
 
-5. Run the service script for each BCL folder and wait.
+5. Run the service script for each BCL folder and wait. The converted fastq files and the convert log will be created in the `src` folder.
 
 ```
 bin/bcl2fastq_nextseq.sh 200302_NS500683_0475_AHFMWFBGXF
