@@ -23,7 +23,7 @@ mv ~/Downloads/200302_NS500683_0475_AHFMWFBGXF src
 java -jar src/picard.jar -h
 ```
 
-Install java if you met error; here is an example in the case of Ubuntu Linix.
+Install java if you met error; here is an example in the case of Ubuntu Linux.
 
 ```
 sudo apt-get update
