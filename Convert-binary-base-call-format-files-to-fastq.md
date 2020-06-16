@@ -5,7 +5,7 @@ Binary base call format (BCL) files are raw data files by Illumina HiSeq/NextSeq
 1. Get the STRTprep (branch `v3dev`) package into a folder; into `STRTprep3.test` in this example. 
 
 ```
-git clone https://github.com/shka/STRTprep.git STRTprep3.test
+git clone -b v3dev https://github.com/shka/STRTprep.git STRTprep3.test
 ```
 
 2. Place an extracted folder of BCL files into `src` folder; the BCL folder is `~/Downloads/200302_NS500683_0475_AHFMWFBGXF` in this example.
