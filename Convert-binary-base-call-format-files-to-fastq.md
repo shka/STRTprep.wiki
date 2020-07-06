@@ -20,7 +20,7 @@ mv ~/Downloads/200302_NS500683_0475_AHFMWFBGXF src
 4. Make sure that you can run java.
 
 ```
-java -jar src/picard.jar -h
+java -jar bin/picard.jar -h
 ```
 
 Install java if you met error; here is an example in the case of Ubuntu Linux.
